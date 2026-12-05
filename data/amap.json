@@ -1,8 +1,25 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": null,
+  "updatedAt": "2026-12-05T04:37:13Z",
   "asset": "duo-amap.apk",
-  "latest": null,
-  "releases": []
+  "latest": "9.5.0.600013",
+  "releases": [
+    {
+      "versionName": "9.5.0.600013",
+      "versionCode": 26000001,
+      "tag": "amap-v9.5.0.600013",
+      "publishedAt": "2026-12-05T04:37:13Z",
+      "size": 155374992,
+      "sha256": "eb7ec8638acc7c31962df72b7e8b9b51e10ac39b15dc47a228023472d21bb398",
+      "asset": "duo-amap.apk",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/amap-v9.5.0.600013/duo-amap.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/amap-v9.5.0.600013",
+      "notes": "## 高德悬浮版 9.5.0.600013\n\n- 底包：`Auto_9.5.0.600013_release_signed.apk`\n- 构建参数：`（默认：精简 UI + keep-alive）`\n- 产物：`duo-amap.apk`（sha256 见 Release 里的 `SHA256SUMS.txt`）\n\n### 本次提交\n\n- feat(release): GitHub Actions 出包并发布悬浮地图到 duo-launch-release",
+      "base": {
+        "fileName": "Auto_9.5.0.600013_release_signed.apk",
+        "sha256": "f2855369c11b346756ff828fa453447c812563b0cda678fcc6a36326d385fa00"
+      }
+    }
+  ]
 }
