@@ -1,10 +1,10 @@
 {
-  "versionName": "1.0.9",
-  "versionCode": 52,
+  "versionName": "1.1.0",
+  "versionCode": 53,
   "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/latest/download/duo-launcher.apk",
-  "sha256": "8d71b7ed9fa0e9ee5ce0d8f79c9b52f6590882adddf2263f8591f838691efadb",
-  "size": 762602,
-  "publishedAt": "2026-12-05T04:23:40Z",
-  "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.0.9",
-  "notes": "**完整变更**：[v1.0.8...v1.0.9](https://github.com/duoduo-techlab/duo-launch/compare/v1.0.8...v1.0.9)\n\n## ✨ 新增\n\n- **media**：第三方音乐加第四条兜底——从媒体通知取 token 与文案（[`eb89e13`](https://github.com/duoduo-techlab/duo-launch/commit/eb89e13)）\n- **ui**：页面与面板过渡改用 Android 9 原生动画（[`b2a72e7`](https://github.com/duoduo-techlab/duo-launch/commit/b2a72e7)）\n- **tools**：改包高德悬浮地图补行程快捷面板，图标库 / UI 预览跟上本轮界面（[`30bf168`](https://github.com/duoduo-techlab/duo-launch/commit/30bf168)）\n- **app**：桌面迭代：应用列表实时性 / 抽屉文件夹 / 悬浮地图拉起 / 引导与帮助 / 蓝牙 Wi-Fi 面板（[`0214300`](https://github.com/duoduo-techlab/duo-launch/commit/0214300)）\n- **hud**：改包高德桥当 HUD 第二数据源，原厂 11132 静默时顶上（[`6b85825`](https://github.com/duoduo-techlab/duo-launch/commit/6b85825)）\n- **mock-hud**：电子眼按类型换图标（测速 / 闯红灯 / 公交 / 自行车 / 应急）（[`28a4457`](https://github.com/duoduo-techlab/"
+  "sha256": "e395d2569e9eeeaaa782f15d248f528c4845c555ac63f0422a019f14ed62b9dc",
+  "size": 841831,
+  "publishedAt": "2026-12-05T08:50:01Z",
+  "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.1.0",
+  "notes": "**完整变更**：[v1.0.9...v1.1.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.0.9...v1.1.0)\n\n## ✨ 新增\n\n- **cards**：空调卡（新档位 1×2 TALL）+ 卡片库改成「预览图瀑布流」按档位加卡（v2.11–v2.12）（[`9a2131c`](https://github.com/duoduo-techlab/duo-launch/commit/9a2131c)）\n- **cards**：音乐卡吃到 LARGE / XL —— 新增横排大号卡 MediaWideCardView（[`a18e4d3`](https://github.com/duoduo-techlab/duo-launch/commit/a18e4d3)）\n- **edit**：拖拽建页 / 换格位移过渡 / 让位落点改「同列优先」（[`8a22b06`](https://github.com/duoduo-techlab/duo-launch/commit/8a22b06)）\n- **dashboard**：卡片网格化 —— 3×3 网格 / 多页 / 编辑模式 / 四张车辆数据卡（v2.0–v2.10）（[`277f6f0`](https://github.com/duoduo-techlab/duo-launch/commit/277f6f0)）\n\n## 📄 文档\n\n- 空调卡 / TALL 档位 / 卡片库预览瀑布流落进文档（[`e73dddd`](https://github.com/duoduo-techlab/duo-launch/commit/e73dddd)）\n- 卡片公开设计调研 + 大号音乐卡 / 拖拽建页 / 换格动画落进文档（[`7d78241`](https:/"
 }

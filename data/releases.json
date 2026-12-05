@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-12-05T04:23:40Z",
-  "latest": "1.0.9",
+  "updatedAt": "2026-12-05T08:50:01Z",
+  "latest": "1.1.0",
   "releases": [
+    {
+      "versionName": "1.1.0",
+      "versionCode": 53,
+      "tag": "v1.1.0",
+      "publishedAt": "2026-12-05T08:50:01Z",
+      "size": 841831,
+      "sha256": "e395d2569e9eeeaaa782f15d248f528c4845c555ac63f0422a019f14ed62b9dc",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/v1.1.0/duo-launcher.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.1.0",
+      "notes": "**完整变更**：[v1.0.9...v1.1.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.0.9...v1.1.0)\n\n## ✨ 新增\n\n- **cards**：空调卡（新档位 1×2 TALL）+ 卡片库改成「预览图瀑布流」按档位加卡（v2.11–v2.12）（[`9a2131c`](https://github.com/duoduo-techlab/duo-launch/commit/9a2131c)）\n- **cards**：音乐卡吃到 LARGE / XL —— 新增横排大号卡 MediaWideCardView（[`a18e4d3`](https://github.com/duoduo-techlab/duo-launch/commit/a18e4d3)）\n- **edit**：拖拽建页 / 换格位移过渡 / 让位落点改「同列优先」（[`8a22b06`](https://github.com/duoduo-techlab/duo-launch/commit/8a22b06)）\n- **dashboard**：卡片网格化 —— 3×3 网格 / 多页 / 编辑模式 / 四张车辆数据卡（v2.0–v2.10）（[`277f6f0`](https://github.com/duoduo-techlab/duo-launch/commit/277f6f0)）\n\n## 📄 文档\n\n- 空调卡 / TALL 档位 / 卡片库预览瀑布流落进文档（[`e73dddd`](https://github.com/duoduo-techlab/duo-launch/commit/e73dddd)）\n- 卡片公开设计调研 + 大号音乐卡 / 拖拽建页 / 换格动画落进文档（[`7d78241`](https://github.com/duoduo-techlab/duo-launch/commit/7d78241)）\n- 卡片网格 / 编辑模式 / 车辆数据卡方案与各文档同步（[`fb8d168`](https://github.com/duoduo-techlab/duo-launch/commit/fb8d168)）\n\n## 🧹 其他\n\n- **release**：版本号 1.1.0 / versionCode 53（[`1e8cc24`](https://github.com/duoduo-techlab/duo-launch/commit/1e8cc24)）\n- **comment**：修 3 处「两段 javadoc 叠在一起」——把旧注释挪回它描述的成员（[`0b68ae1`](https://github.com/duoduo-techlab/duo-launch/commit/0b68ae1)）\n- **ui**：两处圆角收回 token，gen_tokens audit 的圆角部分归零（[`0e769ee`](https://github.com/duoduo-techlab/duo-launch/commit/0e769ee)）"
+    },
     {
       "versionName": "1.0.9",
       "versionCode": 52,
