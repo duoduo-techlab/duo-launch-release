@@ -25,6 +25,7 @@
     </a>
     <nav class="nav-links" aria-label="页面导航">
       <a href="#features">功能</a>
+      <a href="#amap">地图</a>
       <a href="#install">安装</a>
       <a href="#releases">版本</a>
       <a href="#faq">常见问题</a>
@@ -250,6 +251,51 @@
       <img data-shot-img alt="Duo Launch 在车机上的实际界面" loading="lazy" decoding="async">
       <figcaption data-shot-cap>真机界面</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- ─────────────────────────── amap ─────────────────────────── -->
+<section class="section" id="amap">
+  <div class="wrap">
+    <div class="sec-head sec-head-row">
+      <div>
+        <h2>配套的悬浮地图</h2>
+        <p>右侧那块实时地图不是投屏，是<b>高德 9.5 车机版改包</b>：把正在渲染的 Surface 挂成系统浮窗。
+          官方功能都在，另外加了一条导航数据桥（转向 / 车道 / 红绿灯读秒）。</p>
+      </div>
+      <a class="btn btn-primary btn-sm" href="amap.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        下载悬浮地图
+      </a>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v10"/></svg>
+        <h3>同一份 Surface</h3>
+        <p>桌面发一个矩形，高德把正在渲染的 <code>map_surface</code> / <code>ui_surface</code> 摘出来挂成浮窗 —— 和全屏高德是同一块画布。</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.2-3 7.4-7.5 9-4.5-1.6-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+        <h3>官方功能保留</h3>
+        <p>导航、巡航、语音、电子眼、区间测速都在；默认只关掉天气 / 反馈 / 检查更新三个入口，构造参数可恢复。</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>
+        <h3>导航数据桥</h3>
+        <p>转向、距离、限速、车速、车道、红绿灯相位与读秒走 <code>com.duo.amap.*</code> 四条广播，HUD 和巡航灯胶囊不再靠猜。</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/></svg>
+        <h3>可拖可点</h3>
+        <p>keep-alive 让浮窗里的地图继续出图、继续响应手势；桌面退到后台时主动收起，不一直烧 GPU。</p>
+      </article>
+    </div>
+
+    <p class="hint" style="margin-top: 18px">
+      改签名包，和车机自带高德不能覆盖共存。装之前先看 <a href="amap.html#install">安装说明</a>，
+      下载与 SHA256 在 <a href="amap.html">悬浮地图页</a>。
+    </p>
   </div>
 </section>
 
