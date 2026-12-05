@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-11-11T04:37:06Z",
-  "latest": "1.0.8",
+  "updatedAt": "2026-12-05T04:23:40Z",
+  "latest": "1.0.9",
   "releases": [
+    {
+      "versionName": "1.0.9",
+      "versionCode": 52,
+      "tag": "v1.0.9",
+      "publishedAt": "2026-12-05T04:23:40Z",
+      "size": 762602,
+      "sha256": "8d71b7ed9fa0e9ee5ce0d8f79c9b52f6590882adddf2263f8591f838691efadb",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/v1.0.9/duo-launcher.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.0.9",
+      "notes": "**完整变更**：[v1.0.8...v1.0.9](https://github.com/duoduo-techlab/duo-launch/compare/v1.0.8...v1.0.9)\n\n## ✨ 新增\n\n- **media**：第三方音乐加第四条兜底——从媒体通知取 token 与文案（[`eb89e13`](https://github.com/duoduo-techlab/duo-launch/commit/eb89e13)）\n- **ui**：页面与面板过渡改用 Android 9 原生动画（[`b2a72e7`](https://github.com/duoduo-techlab/duo-launch/commit/b2a72e7)）\n- **tools**：改包高德悬浮地图补行程快捷面板，图标库 / UI 预览跟上本轮界面（[`30bf168`](https://github.com/duoduo-techlab/duo-launch/commit/30bf168)）\n- **app**：桌面迭代：应用列表实时性 / 抽屉文件夹 / 悬浮地图拉起 / 引导与帮助 / 蓝牙 Wi-Fi 面板（[`0214300`](https://github.com/duoduo-techlab/duo-launch/commit/0214300)）\n- **hud**：改包高德桥当 HUD 第二数据源，原厂 11132 静默时顶上（[`6b85825`](https://github.com/duoduo-techlab/duo-launch/commit/6b85825)）\n- **mock-hud**：电子眼按类型换图标（测速 / 闯红灯 / 公交 / 自行车 / 应急）（[`28a4457`](https://github.com/duoduo-techlab/duo-launch/commit/28a4457)）\n- **mock-hud**：卡面显示前方电子眼（红圈摄像头 + 距离）（[`1b99ab3`](https://github.com/duoduo-techlab/duo-launch/commit/1b99ab3)）\n- **mock-hud**：红绿灯按方向分三格，左转 / 直行 / 右转各有灯色和秒数（[`c5bad84`](https://github.com/duoduo-techlab/duo-launch/commit/c5bad84)）\n- **tools**：给高德官方包打「悬浮地图」补丁的打包脚本（[`b493e85`](https://github.com/duoduo-techlab/duo-launch/commit/b493e85)）\n- **map**：auto 自动认 floatapp 改包，直接切 showmap（[`6429ee8`](https://github.com/duoduo-techlab/duo-launch/commit/6429ee8)）\n- **mock-hud**：卡层接高德实时数据（HudLive）（[`32bbf32`](https://github.com/duoduo-techlab/duo-launch/commit/32bbf32)）\n- **tools/mock-hud**：预览等比放大到占屏高 70%（[`becfd4a`](https://github.com/duoduo-techlab/duo-launch/commit/becfd4a)）\n- _（另有 12 条，完整列表见上方链接）_\n\n## 🐞 修复\n\n- **ui**：弹层改为主动登记让位，提示条躲开悬浮地图（[`ae71874`](https://github.com/duoduo-techlab/duo-launch/commit/ae71874)）\n- **ui**：收敛界面一致性——容器 / 页头 / 弹窗三套语言合一（[`bd14281`](https://github.com/duoduo-techlab/duo-launch/commit/bd14281)）\n- **mock-hud**：转向 icon 与车道编码按高德素材校准，灯色两套枚举分开（[`b8674c6`](https://github.com/duoduo-techlab/duo-launch/commit/b8674c6)）\n- **mock-hud**：灭灯改成壁钟超时，帧一停不再把红灯永远挂在卡上（[`6bc49ec`](https://github.com/duoduo-techlab/duo-launch/commit/6bc49ec)）\n- **map**：电子眼类型码按高德"
+    },
     {
       "versionName": "1.0.8",
       "versionCode": 51,
