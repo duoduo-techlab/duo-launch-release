@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-12-05T08:50:01Z",
-  "latest": "1.1.0",
+  "updatedAt": "2026-12-10T14:52:29Z",
+  "latest": "1.2.0",
   "releases": [
+    {
+      "versionName": "1.2.0",
+      "versionCode": 54,
+      "tag": "v1.2.0",
+      "publishedAt": "2026-12-10T14:52:29Z",
+      "size": 1446619,
+      "sha256": "85dbabc9dc38272d0a0454930443edc7406336b85e6da70ac787a25fdb065c20",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/v1.2.0/duo-launcher.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.2.0",
+      "notes": "**完整变更**：[v1.1.0...v1.2.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.1.0...v1.2.0)\n\n## ✨ 新增\n\n- **voice**：语音助手 —— 按一下说话控空调 / 媒体 / 导航 / 音量（v2.x 自用版）（[`6a90f6e`](https://github.com/duoduo-techlab/duo-launch/commit/6a90f6e)）\n- **tools**：probe-media 加 browse 模式 —— 探播放器到底能不能被「点播」（[`eb3de33`](https://github.com/duoduo-techlab/duo-launch/commit/eb3de33)）\n- **cards**：3D 车模卡（v2.14）—— three.js + WebView，本地 .glb 停在车道里（[`a3ab628`](https://github.com/duoduo-techlab/duo-launch/commit/a3ab628)）\n- **topbar**：时钟与日期改左右并排 —— 顶栏高度收掉一个日期行（[`f4a1f33`](https://github.com/duoduo-techlab/duo-launch/commit/f4a1f33)）\n- **tools**：probe-media 探针 —— 一条命令看清播放器 metadata（到底给不给歌词）（[`5efdb22`](https://github.com/duoduo-techlab/duo-launch/commit/5efdb22)）\n- **media**：第三方会话自带 LRC 就直接用 —— 不再白打一次联网补词（[`46164db`](https://github.com/duoduo-techlab/duo-launch/commit/46164db)）\n- **dock**：底栏去掉 AUTO 与「空调面板」入口 —— 空调左段 6 格收成 4 格（20 → 18 等分）（[`fe6af51`](https://github.com/duoduo-techlab/duo-launch/commit/fe6af51)）\n- **ui**：首页 / 设置页改版 + 方控按键映射 + 播报声音通道 + 音乐卡来源角标（[`98b3704`](https://github.com/duoduo-techlab/duo-launch/commit/98b3704)）\n- **auto**：自定义提示音三级降级 —— 系统选择器 → 内置目录浏览器（[`461667a`](https://github.com/duoduo-techlab/duo-launch/commit/461667a)）\n- **auto**：自动化任务面板 —— 什么时候 → 延迟多久 → 干什么（[`1c877fb`](https://github.com/duoduo-techlab/duo-launch/commit/1c877fb)）\n\n## 🐞 修复\n\n- **media**：洛雪音乐（LX Music）进第三方会话白名单（[`78b23d3`](https://github.com/duoduo-techlab/duo-launch/commit/78b23d3)）\n- **dock**：按下波纹统一成圆角矩形 —— 不再一半方块一半圆圈（[`762c301`](https://github.com/duoduo-techlab/duo-launch/commit/762c301)）\n- **mock-adapter**：挡位映射对齐 B16 实车 —— P=3 / R=4 / N=0 / D=2 / M=5（[`325915a`](https://github.com/duoduo-techlab/duo-launch/commit/325915a)）\n- **auto**：提示音改走媒体通道 —— 通知通道增益量程只有 0..1（[`47f57b4`](https://github.com/duoduo-techlab/duo-launch/commit/47f57b4)）\n- **float-map**：重建一次之后闸门失效 —— 按身份撤销 + 焦点兜底（[`ef3ca72`](https://github.com/duoduo-techlab/duo-launch/commit/ef3ca72)）\n\n## 📄 文档\n\n- 三大长文档按主题拆分（features / roadmap / architectu"
+    },
     {
       "versionName": "1.1.0",
       "versionCode": 53,
