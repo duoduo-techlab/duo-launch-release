@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-12-10T14:52:29Z",
-  "latest": "1.2.0",
+  "updatedAt": "2026-12-14T06:38:04Z",
+  "latest": "1.3.0",
   "releases": [
+    {
+      "versionName": "1.3.0",
+      "versionCode": 55,
+      "tag": "v1.3.0",
+      "publishedAt": "2026-12-14T06:38:04Z",
+      "size": 1446918,
+      "sha256": "42d73bc544e9c48f1dfc865f001bc0ebf884644be864056e7a6e0e3b8f12494a",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/v1.3.0/duo-launcher.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.3.0",
+      "notes": "**完整变更**：[v1.2.0...v1.3.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.2.0...v1.3.0)\n\n## ✨ 新增\n\n- **hud**：支持高德巡航车道、未划线标识与设置页实时预览（[`714942e`](https://github.com/duoduo-techlab/duo-launch/commit/714942e)）\n- **voice**：接入 sherpa-onnx 流式离线中文识别与 Edge TTS 播报（[`c0072de`](https://github.com/duoduo-techlab/duo-launch/commit/c0072de)）\n- **voice**：录入本地声音模板，支持前台离线唤醒「小多小多」（[`ad329d3`](https://github.com/duoduo-techlab/duo-launch/commit/ad329d3)）\n- **media**：接入洛雪音乐，统一音源入口与角标并过滤空壳会话（[`0c01d02`](https://github.com/duoduo-techlab/duo-launch/commit/0c01d02)）\n- **hud**：歌词取词补三级扫 key、换句提前 150ms、卡上占整行宽、预览不再造假词（[`a35f433`](https://github.com/duoduo-techlab/duo-launch/commit/a35f433)）\n- **hud**：块尺寸改成提前定好的 box，绿框 / 检测盒 / 四条边界共用它（[`772be0d`](https://github.com/duoduo-techlab/duo-launch/commit/772be0d)）\n- **hud**：歌词成 HUD 卡第五块（一行当前句，没导航时靠它自己撑卡）（[`08722da`](https://github.com/duoduo-techlab/duo-launch/commit/08722da)）\n- **media**：空态音源入口按扫包生成，空态文案统一「未在播放媒体」（[`69ea393`](https://github.com/duoduo-techlab/duo-launch/commit/69ea393)）\n- **automation**：动作支持 deeplink 直达页面与应用命令（[`3ec2016`](https://github.com/duoduo-techlab/duo-launch/commit/3ec2016)）\n- **settings**：设置页重做——HUD / 方控各成专用页，砍掉播报通道与方控开关（[`46069db`](https://github.com/duoduo-techlab/duo-launch/commit/46069db)）\n- **hud**：行程行一行写完（里程 · 时间 到达时刻），四块内容可单独关掉（[`56b465a`](https://github.com/duoduo-techlab/duo-launch/commit/56b465a)）\n- **car3d**：车模按卡片实例存，入口挪到卡片自己身上（v2.14.1 / v2.14.2）（[`ce65e31`](https://github.com/duoduo-techlab/duo-launch/commit/ce65e31)）\n- _（另有 2 条，完整列表见上方链接）_\n\n## 🐞 修复\n\n- **hud**：校正高德转向、车道、红绿灯读秒和行程显示（[`c66b370`](https://github.com/duoduo-techlab/duo-launch/commit/c66b370)）\n- **media**：角标名和图标指同一家（包名可改，按 App 自己说的名字校正）（[`40aec88`](https://github.com/duoduo-techlab/duo-launch/commit/40aec88)）\n- **media**：音乐封面圆角真的裁出来，换封面背景交叉淡入（[`dfcb627`](https://github.com/duoduo-techlab/duo-launch/commit/dfcb627)）\n- **trip**：累计行程读不到时降级成「总里程 + 平均油耗」（[`0e4ba15`](https://github.com/duoduo-techlab/duo-launch/commit/0e4ba15)）\n- **map**：showmap 心跳不再 "
+    },
     {
       "versionName": "1.2.0",
       "versionCode": 54,
