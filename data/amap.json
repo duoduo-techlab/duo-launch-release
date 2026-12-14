@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-12-14T06:42:35Z",
+  "updatedAt": "2026-12-14T06:45:35Z",
   "asset": "duo-amap.apk",
   "latest": "9.5.0.600013",
   "releases": [
@@ -9,13 +9,13 @@
       "versionName": "9.5.0.600013",
       "versionCode": 26000001,
       "tag": "amap-v9.5.0.600013-r2",
-      "publishedAt": "2026-12-14T06:42:35Z",
+      "publishedAt": "2026-12-14T06:45:35Z",
       "size": 155555216,
-      "sha256": "47b190eb4df548bb4e57208aec5d40b5fe64b5860d970d9140f98486ee0dc212",
+      "sha256": "f782d4b6a03a3acabb42886466914411cf5fd52b1dc1a87085e22002fe5caceb",
       "asset": "duo-amap.apk",
       "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/amap-v9.5.0.600013-r2/duo-amap.apk",
       "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/amap-v9.5.0.600013-r2",
-      "notes": "## 高德悬浮版 9.5.0.600013\n\n- 底包：`Auto_9.5.0.600013_release_signed.apk`\n- 构建参数：默认（补丁全开：精简 UI / keep-alive / 图标角标 / 次灯组合灯 / 预测灯）\n- 产物：`duo-amap.apk`（sha256 见 Release 里的 `SHA256SUMS.txt`）\n\n### 本次提交\n\n- fix(navibridge): cruiseEyes 的 180.0/90.0 用 const-wide —— const-wide/high16 低 48 位非零，apktool 2.9.3 直接拒绝汇编",
+      "notes": "## 高德悬浮版 9.5.0.600013\n\n- 底包：`Auto_9.5.0.600013_release_signed.apk`\n- 构建参数：默认（补丁全开：精简 UI / keep-alive / 图标角标 / 次灯组合灯 / 预测灯）\n- 产物：`duo-amap.apk`（sha256 见 Release 里的 `SHA256SUMS.txt`）\n\n### 变更（`amap-v9.5.0.600013` → `amap-v9.5.0.600013-r2`，共 50 个提交）\n\n- fix(release): 更新说明改成「上一版 tag..本次」的变更清单 —— checkout 默认浅克隆只有 1 条提交\n- fix(navibridge): cruiseEyes 的 180.0/90.0 用 const-wide —— const-wide/high16 低 48 位非零，apktool 2.9.3 直接拒绝汇编\n- docs(release): 同底包重发用 -r<N> 修订 tag，别重推已存在的 tag\n- feat(hud): 未划线车道与公交附标、巡航最近路口、探针灯箭头改读 ASVG\n- fix: wrong hud probe size\n- fix(navibridge): 区分导航与巡航广播并修正 HUD 探针映射\n- feat(副屏): 副屏/仪表常开 + 出图帧率 6→30 + 巡航红绿灯 + FuncConfig 优化预设\n- feat(light): 红绿灯改成社区 9.5 口径 —— 主题载荷 / libGbl 两条 hex / GblConfig 两个开关\n- fix(layerasset): `.9.asvg` 的 type 8 不能被重算成 7\n- refactor!: 收敛成「一个包、一套默认」—— 删开关 / 定包名 / 删声音通道与 amap-duo 归档\n- docs: 加 AGENTS.md 协作规则，补 docs 目录结构与 research 说明\n- feat(tools): 加 dev.sh 开发闭环（产包→装→授权→起→跟日志）\n- docs(amap): 仪表投屏上机实测（2026-12-11）—— 两块屏合成 / 唯一可用姿势 / 不可回滚\n- feat(tools): send-float 加 cluster 子命令；新增屏号探针 screen-id\n- fix(floatapp): 修 B 通道 SDK 判断写反 + 日志提级 + mirror 支持 presentation\n- feat(floatapp): B 通道加帧外发 cast —— 同一帧 JPEG 从 TCP 推给外部 App\n- feat(tools): 画面推送的两端联调工具 cluster-probe / mapcast-selftest\n- fix(floatapp): 修掉 MapMirror / FloatWindowsManage 里写反的条件与漏写的 implements\n- chore(tools): 删掉 tools/instrument-hud\n- chore: 素材与命名收敛到 9.5 原包一套（删 GWM 皮肤素材、去 B16/猛龙包 痕迹）\n- docs(amap): 补 9.5 落地路线文档 + 索引，更正巡航/导航与素材目录的旧口径\n- fix(hud-probe): 车道 / 红绿灯按 9.5 原包口径重画（lane9 码表 + 灯色两套编码）\n- feat(floatapp): B 通道取帧镜像 MapMirror —— PixelCopy 到副屏，不动主界面\n- feat(instrument-hud): 独立仪表卡片 App —— 四路广播画成卡片、可悬浮到任意屏\n- feat(hud-probe): 车道底层改黑色、上层改纯白\n- fix(hud-probe): 车道按「底层全灰 + frontLane 非 255 的格子盖白」画\n- fix(hud-probe): 车道明暗改用「本路口主方向」，frontLane==255 那条被证伪\n- fix(hud-probe): 车道明暗改看 frontLane[i]==255（跟高德车道条逐格对上）\n- fix(hud-probe): 车道改成一排画完——整排先画灰，推荐位再盖上去\n- fix(hud-probe): 车道主行改画 backLane（跟高德逐箭头对上）+ 灯位包过期用读秒包顶一颗\n- feat(hud-probe): 车道三态（灰/白/推荐绿底）+ 红绿灯照原包 FloatViewUtils 画\n- fix(hud-probe): 转向箭头镜像根因——把 GWM 的码表换成原包 navi",
       "base": {
         "fileName": "Auto_9.5.0.600013_release_signed.apk",
         "sha256": "f2855369c11b346756ff828fa453447c812563b0cda678fcc6a36326d385fa00"
