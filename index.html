@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Duo Launch · 哈弗 B16 车机第三方桌面</title>
-<meta name="description" content="Duo Launch 是长城哈弗 B16 车机（Android 9 / 骁龙 8155）上的第三方桌面：界面全部自绘，不要 root、不碰平台签名，可替换默认 HOME。这里提供 APK 下载与安装说明。">
+<meta name="description" content="Duo Launch 是长城哈弗 B16 车机（Android 9 / 骁龙 8155）上的第三方桌面：3×3 卡片网格全部自绘，不要 root、不碰平台签名，可替换默认 HOME；带音乐歌词、悬浮地图、挡风玻璃 HUD、空调、自动化与语音助手。这里提供 APK 下载与安装说明。">
 <meta name="theme-color" content="#0B0F14">
 <meta name="color-scheme" content="dark">
 <!-- 相对路径：站点放在 <账号>.github.io/<仓库>/ 或自定义域名根目录都能用，改域名不用改页面。 -->
@@ -55,7 +55,7 @@
 
       <p class="lede">
         Duo Launch 是长城哈弗 B16（骁龙 8155 / Android 9）上的第三方桌面。
-        不刷机、不要 root、不碰平台签名：界面全部自绘，厂商能力当可降级的依赖 ——
+        不刷机、不要 root、不碰平台签名：3×3 卡片网格全部自绘，媒体、地图、HUD、空调、语音这些厂商能力当可降级的依赖 ——
         绑得上就消费，绑不上就退回静态展示或原厂页面，桌面本身始终可用。
       </p>
 
@@ -68,7 +68,7 @@
       </div>
 
       <dl class="stats">
-        <div><dt>安装包</dt><dd data-field="size">≈ 360 KB</dd></div>
+        <div><dt>安装包</dt><dd data-field="size">≈ 11 MB</dd></div>
         <div><dt>system / root</dt><dd>都不需要</dd></div>
         <div><dt>更新</dt><dd data-field="updated">—</dd></div>
       </dl>
@@ -86,112 +86,159 @@
         <!-- 布局示意：一条 SVG 画完整块车机屏幕（viewBox 1000×562），
              缩放由 viewBox 决定，不依赖字体/容器查询，任何宽度下比例都一致。 -->
         <svg class="dash" viewBox="0 0 1000 562" role="img"
-             aria-label="Duo Launch 桌面布局示意：左列导航信息栏与多媒体卡，右侧原厂地图铺满，底部快捷栏与空调条，右上角系统状态与蓄电池电压。">
+             aria-label="Duo Launch 桌面布局示意：3×3 卡片网格，左列音乐卡，右侧地图卡与导航 HUD，顶部时间日期与状态 / 直达胶囊，底部快捷栏与空调分段。">
           <defs>
             <linearGradient id="coverGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#31637A"/>
               <stop offset=".55" stop-color="#16323C"/>
               <stop offset="1" stop-color="#123B31"/>
             </linearGradient>
+            <linearGradient id="mapGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#14232C"/>
+              <stop offset="1" stop-color="#0E1A22"/>
+            </linearGradient>
+            <clipPath id="mapClip">
+              <rect x="340" y="58" width="648" height="442" rx="12"/>
+            </clipPath>
           </defs>
 
-          <!-- 地图底 -->
-          <rect width="1000" height="562" fill="#101B22"/>
-          <g fill="#16242C">
-            <rect x="330" y="40" width="190" height="150" rx="7"/>
-            <rect x="600" y="24" width="230" height="170" rx="7"/>
-            <rect x="860" y="60" width="140" height="130" rx="7"/>
-            <rect x="340" y="300" width="180" height="150" rx="7"/>
-            <rect x="600" y="290" width="240" height="170" rx="7"/>
-            <rect x="870" y="320" width="130" height="140" rx="7"/>
-          </g>
-          <g stroke="#1E2E38" stroke-width="26" fill="none">
-            <path d="M300 -20 V600"/>
-            <path d="M560 -20 V600"/>
-            <path d="M820 -20 V600"/>
-            <path d="M290 262 H1010"/>
-          </g>
-          <g stroke="#263A46" stroke-width="2" fill="none">
-            <path d="M300 -20 V600"/>
-            <path d="M560 -20 V600"/>
-            <path d="M820 -20 V600"/>
-            <path d="M290 262 H1010"/>
-          </g>
-          <!-- 导航路线 -->
-          <path d="M330 562 V262 H560 V120 H820" stroke="#39D3A3" stroke-width="9"
-                stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".92"/>
-          <circle cx="560" cy="262" r="12" fill="#5B9BFF" stroke="#0B0F14" stroke-width="4"/>
+          <rect width="1000" height="562" fill="#0B0F14"/>
 
-          <!-- 左列 · 导航信息栏 -->
+          <!-- 顶栏：时钟 / 日期 + 天气 / 系统状态 / 电瓶 / 直达胶囊 -->
           <g>
-            <rect x="16" y="46" width="270" height="80" rx="12" fill="#EEF1FB" fill-opacity=".96"/>
-            <rect x="28" y="57" width="58" height="58" rx="9" fill="#39D3A3"/>
-            <g transform="translate(28.4 54.1) scale(2.2)">
-              <path d="M9 20V9a4 4 0 0 1 4-4h4m0 0-3-3m3 3-3 3"
-                    stroke="#123B31" stroke-width="2.4" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="14" y="40" font-size="30" font-weight="700" fill="#F2F5F8">08:30</text>
+            <text x="108" y="39" font-size="15" fill="#93A0B0">12月23日 周三</text>
+            <rect x="646" y="18" width="58" height="30" rx="15" fill="#0F161D" stroke="#FFFFFF" stroke-opacity=".12"/>
+            <text x="675" y="38" font-size="13" font-weight="600" fill="#C8D4DF" text-anchor="middle">6°C</text>
+            <rect x="712" y="18" width="106" height="30" rx="15" fill="#0F161D" stroke="#FFFFFF" stroke-opacity=".12"/>
+            <text x="765" y="38" font-size="13" font-weight="600" fill="#C8D4DF" text-anchor="middle">蓝牙 · Wi-Fi</text>
+            <rect x="826" y="18" width="48" height="30" rx="15" fill="#0F161D" stroke="#FFFFFF" stroke-opacity=".12"/>
+            <text x="850" y="38" font-size="12" font-weight="600" fill="#39D3A3" text-anchor="middle">12.4V</text>
+            <rect x="882" y="18" width="106" height="30" rx="15" fill="#0F161D" stroke="#FFFFFF" stroke-opacity=".12"/>
+            <!-- 直达胶囊：语音 / 自动化 / 设置 / 音量 / 重启 -->
+            <g fill="none" stroke="#C8D4DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M899 28.5a3.2 3.2 0 0 1 6.4 0v3.2a3.2 3.2 0 0 1-6.4 0zM896 34a6 6 0 0 0 12 0M902.2 40v2M899 42h6.4"/>
+              <path d="M922 25.5 918.5 32h3l-1 4.5 4.2-6h-3z"/>
+              <circle cx="943" cy="33" r="3.2"/><path d="M943 27.4v1.4M943 37.2v1.4M937.4 33h1.4M947.2 33h1.4M939 29l1 1M946 36l1 1M947 29l-1 1M940 36l-1 1"/>
+              <path d="M958 30h2.4l3.2-2.4v10.8L960.4 36H958a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM966 31a3 3 0 0 1 0 4"/>
+              <path d="M978.5 29.5a5 5 0 1 0 .8 5.2M978.5 27.5v2.6h-2.6"/>
             </g>
-            <text x="98" y="86" font-size="34" font-weight="700" fill="#1E272F">320</text>
-            <text x="162" y="86" font-size="20" font-weight="600" fill="#5A6B80">米</text>
-            <text x="98" y="112" font-size="19" fill="#33445C">右转 → 建设中路</text>
-            <circle cx="256" cy="86" r="21" fill="#FFFFFF" stroke="#D9433D" stroke-width="5"/>
-            <text x="256" y="92" font-size="19" font-weight="700" fill="#1E272F" text-anchor="middle">60</text>
           </g>
 
-          <!-- 左列 · 多媒体卡 -->
+          <!-- 3×3 卡片网格：左列音乐卡（1×3），右两列地图卡（2×3） -->
           <g>
-            <rect x="16" y="140" width="270" height="358" rx="12" fill="#0C141B"/>
-            <rect x="16" y="140" width="270" height="358" rx="12" fill="#1B3340" fill-opacity=".55"/>
-            <rect x="30" y="154" width="242" height="106" rx="8" fill="url(#coverGrad)"/>
-            <circle cx="151" cy="207" r="31" fill="none" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="2"/>
-            <circle cx="151" cy="207" r="21" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="6"/>
-            <circle cx="151" cy="207" r="7" fill="#0C141B" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"/>
-            <text x="151" y="298" font-size="26" font-weight="650" fill="#FFFFFF" text-anchor="middle">漠河舞厅</text>
-            <text x="151" y="324" font-size="18" fill="#DCE3EA" text-anchor="middle">柳爽</text>
-            <text x="151" y="360" font-size="17" fill="#39D3A3" text-anchor="middle">如果有时间 你会来看一看我吧</text>
-            <rect x="30" y="404" width="242" height="6" rx="3" fill="#FFFFFF" fill-opacity=".22"/>
-            <rect x="30" y="404" width="86" height="6" rx="3" fill="#FFFFFF"/>
-            <text x="30" y="432" font-size="15" fill="#E7EDF3" fill-opacity=".7">01:12</text>
-            <text x="272" y="432" font-size="15" fill="#E7EDF3" fill-opacity=".7" text-anchor="end">04:38</text>
-            <circle cx="117" cy="470" r="9" fill="#FFFFFF" fill-opacity=".72"/>
-            <circle cx="151" cy="470" r="15" fill="#39D3A3"/>
-            <path d="M147 463 l12 7 -12 7z" fill="#0B0F14"/>
-            <circle cx="185" cy="470" r="9" fill="#FFFFFF" fill-opacity=".72"/>
+            <rect x="12" y="58" width="320" height="442" rx="12" fill="#0C141B"/>
+            <rect x="12" y="58" width="320" height="442" rx="12" fill="url(#coverGrad)" fill-opacity=".5"/>
+            <rect x="24" y="70" width="70" height="24" rx="12" fill="#0F161D" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".1"/>
+            <text x="59" y="86" font-size="11" font-weight="600" fill="#DCE3EA" text-anchor="middle">网易云</text>
+            <circle cx="172" cy="176" r="58" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2"/>
+            <circle cx="172" cy="176" r="44" fill="url(#coverGrad)" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="2"/>
+            <circle cx="172" cy="176" r="22" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="6"/>
+            <circle cx="172" cy="176" r="7" fill="#0C141B" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"/>
+            <text x="172" y="268" font-size="25" font-weight="650" fill="#FFFFFF" text-anchor="middle">漠河舞厅</text>
+            <text x="172" y="292" font-size="17" fill="#DCE3EA" text-anchor="middle">柳爽</text>
+            <text x="172" y="330" font-size="14" fill="#39D3A3" text-anchor="middle">如果有时间 你会来看一看我吧</text>
+            <text x="172" y="352" font-size="13" fill="#DCE3EA" fill-opacity=".62" text-anchor="middle">你会不会忽然的出现</text>
+            <rect x="32" y="382" width="280" height="6" rx="3" fill="#FFFFFF" fill-opacity=".22"/>
+            <rect x="32" y="382" width="104" height="6" rx="3" fill="#FFFFFF"/>
+            <text x="32" y="406" font-size="13" fill="#E7EDF3" fill-opacity=".68">01:12</text>
+            <text x="312" y="406" font-size="13" fill="#E7EDF3" fill-opacity=".68" text-anchor="end">04:38</text>
+            <circle cx="126" cy="450" r="9" fill="#FFFFFF" fill-opacity=".72"/>
+            <circle cx="172" cy="450" r="17" fill="#39D3A3"/>
+            <path d="M167 442 l13 8 -13 8z" fill="#0B0F14"/>
+            <circle cx="218" cy="450" r="9" fill="#FFFFFF" fill-opacity=".72"/>
           </g>
 
-          <!-- 右上角 · 系统状态与蓄电池 -->
+          <!-- 右侧地图卡（2×3）：高德浮窗画面 + 中控 HUD 摘要条 -->
+          <g clip-path="url(#mapClip)">
+            <rect x="340" y="58" width="648" height="442" fill="url(#mapGrad)"/>
+            <g fill="#16242C">
+              <rect x="380" y="84" width="150" height="112" rx="6"/>
+              <rect x="594" y="76" width="164" height="132" rx="6"/>
+              <rect x="822" y="90" width="150" height="108" rx="6"/>
+              <rect x="378" y="262" width="146" height="122" rx="6"/>
+              <rect x="594" y="250" width="172" height="142" rx="6"/>
+              <rect x="828" y="270" width="144" height="120" rx="6"/>
+            </g>
+            <g stroke="#1E2E38" stroke-width="22" fill="none">
+              <path d="M358 40 V520"/>
+              <path d="M572 40 V520"/>
+              <path d="M802 40 V520"/>
+              <path d="M340 232 H1000"/>
+            </g>
+            <g stroke="#263A46" stroke-width="2" fill="none">
+              <path d="M358 40 V520"/>
+              <path d="M572 40 V520"/>
+              <path d="M802 40 V520"/>
+              <path d="M340 232 H1000"/>
+            </g>
+            <path d="M430 500 V232 H572 V150 H802" stroke="#39D3A3" stroke-width="8"
+                  stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".92"/>
+            <circle cx="572" cy="232" r="11" fill="#5B9BFF" stroke="#0B0F14" stroke-width="3.5"/>
+          </g>
+          <rect x="340" y="58" width="648" height="442" rx="12" fill="none" stroke="#27313D" stroke-width="1.5"/>
+
+          <!-- 地图左上：巡航灯胶囊 -->
           <g>
-            <rect x="782" y="30" width="62" height="32" rx="16" fill="#0F161D" fill-opacity=".72"
-                  stroke="#FFFFFF" stroke-opacity=".12"/>
-            <text x="813" y="51" font-size="15" font-weight="600" fill="#C8D4DF" text-anchor="middle">蓝牙</text>
-            <rect x="852" y="30" width="66" height="32" rx="16" fill="#0F161D" fill-opacity=".72"
-                  stroke="#FFFFFF" stroke-opacity=".12"/>
-            <text x="885" y="51" font-size="15" font-weight="600" fill="#C8D4DF" text-anchor="middle">Wi-Fi</text>
-            <rect x="926" y="30" width="62" height="32" rx="16" fill="#0F161D" fill-opacity=".72"
-                  stroke="#FFFFFF" stroke-opacity=".12"/>
-            <text x="957" y="51" font-size="15" font-weight="600" fill="#39D3A3" text-anchor="middle">12.4V</text>
+            <rect x="356" y="72" width="118" height="34" rx="17" fill="#0F161D" fill-opacity=".86" stroke="#FFFFFF" stroke-opacity=".12"/>
+            <circle cx="374" cy="89" r="5" fill="#FF6B5E"/>
+            <circle cx="390" cy="89" r="5" fill="#FFB84D" fill-opacity=".45"/>
+            <circle cx="406" cy="89" r="5" fill="#39D3A3" fill-opacity=".45"/>
+            <text x="420" y="94" font-size="13" font-weight="600" fill="#DCE3EA">红灯 32</text>
           </g>
 
-          <!-- 底部 · 快捷栏 + 空调条 -->
+          <!-- 地图底部：行程摘要条 + 全览 -->
           <g>
-            <rect x="0" y="508" width="1000" height="54" fill="#0F161D" fill-opacity=".82"/>
+            <rect x="408" y="446" width="520" height="40" rx="20" fill="#0F161D" fill-opacity=".88" stroke="#FFFFFF" stroke-opacity=".12"/>
+            <text x="430" y="471" font-size="13" font-weight="600" fill="#DCE3EA">退出</text>
+            <line x1="466" y1="456" x2="466" y2="476" stroke="#FFFFFF" stroke-opacity=".16"/>
+            <text x="480" y="471" font-size="13" fill="#C8D4DF">12.6km · 18分钟 · 14:20到 · 3红绿灯</text>
+            <line x1="856" y1="456" x2="856" y2="476" stroke="#FFFFFF" stroke-opacity=".16"/>
+            <text x="876" y="471" font-size="13" font-weight="600" fill="#DCE3EA">全览</text>
+          </g>
+
+          <!-- 地图右侧：竖向全览条 -->
+          <g>
+            <rect x="952" y="112" width="20" height="320" rx="10" fill="#0B0F14" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".1"/>
+            <rect x="959" y="198" width="6" height="150" rx="3" fill="#39D3A3" fill-opacity=".72"/>
+            <circle cx="962" cy="270" r="7" fill="#FFFFFF" stroke="#5B9BFF" stroke-width="2.5"/>
+          </g>
+
+          <!-- 底部快捷栏：空调左 | 全部应用 + 快捷应用 | 空调右 -->
+          <g>
+            <rect x="0" y="508" width="1000" height="54" fill="#0F161D" fill-opacity=".9"/>
             <rect x="0" y="508" width="1000" height="1.5" fill="#FFFFFF" fill-opacity=".08"/>
-            <g font-size="16" font-weight="600">
-              <rect x="16" y="519" width="66" height="32" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
-              <text x="49" y="540" fill="#D8E2EC" text-anchor="middle">22.5°</text>
-              <rect x="90" y="519" width="62" height="32" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
-              <text x="121" y="540" fill="#D8E2EC" text-anchor="middle">座椅</text>
-              <rect x="160" y="519" width="66" height="32" rx="9" fill="#123B31"/>
-              <text x="193" y="540" fill="#39D3A3" text-anchor="middle">AUTO</text>
-              <rect x="470" y="521" width="28" height="28" rx="7" fill="#FFFFFF" fill-opacity=".14"/>
-              <rect x="506" y="521" width="28" height="28" rx="7" fill="#5B9BFF" fill-opacity=".5"/>
-              <rect x="542" y="521" width="28" height="28" rx="7" fill="#FFFFFF" fill-opacity=".14"/>
-              <rect x="578" y="521" width="28" height="28" rx="7" fill="#39D3A3" fill-opacity=".45"/>
-              <rect x="822" y="519" width="62" height="32" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
-              <text x="853" y="540" fill="#D8E2EC" text-anchor="middle">通风</text>
-              <rect x="892" y="519" width="66" height="32" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
-              <text x="925" y="540" fill="#D8E2EC" text-anchor="middle">23.0°</text>
+            <rect x="12" y="519" width="112" height="32" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
+            <text x="68" y="540" font-size="15" font-weight="600" fill="#D8E2EC" text-anchor="middle">22.5°</text>
+            <rect x="130" y="519" width="50" height="32" rx="9" fill="#FFFFFF" fill-opacity=".06"/>
+            <g stroke="#FFB84D" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M146 541c3-5-3-8 0-13M155 541c3-5-3-8 0-13M164 541c3-5-3-8 0-13"/>
             </g>
+            <rect x="186" y="519" width="50" height="32" rx="9" fill="#FFFFFF" fill-opacity=".06"/>
+            <g stroke="#5B9BFF" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M196 531h30M196 537h30M196 543h30"/>
+            </g>
+            <rect x="246" y="515" width="2" height="40" fill="#FFFFFF" fill-opacity=".16"/>
+            <rect x="256" y="519" width="50" height="32" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
+            <g fill="none" stroke="#39D3A3" stroke-width="2">
+              <rect x="268" y="527" width="5.5" height="5.5" rx="1"/>
+              <rect x="276.5" y="527" width="5.5" height="5.5" rx="1"/>
+              <rect x="268" y="535.5" width="5.5" height="5.5" rx="1"/>
+              <rect x="276.5" y="535.5" width="5.5" height="5.5" rx="1"/>
+            </g>
+            <rect x="312" y="519" width="50" height="32" rx="9" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".1"/>
+            <text x="337" y="541" font-size="18" font-weight="500" fill="#D8E2EC" text-anchor="middle">+</text>
+            <rect x="794" y="515" width="2" height="40" fill="#FFFFFF" fill-opacity=".16"/>
+            <rect x="802" y="519" width="48" height="32" rx="9" fill="#FFFFFF" fill-opacity=".06"/>
+            <g stroke="#5B9BFF" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M811 531h30M811 537h30M811 543h30"/>
+            </g>
+            <rect x="856" y="519" width="48" height="32" rx="9" fill="#FFFFFF" fill-opacity=".06"/>
+            <g stroke="#FFB84D" stroke-width="2" fill="none" stroke-linecap="round">
+              <path d="M871 541c3-5-3-8 0-13M880 541c3-5-3-8 0-13M889 541c3-5-3-8 0-13"/>
+            </g>
+            <rect x="910" y="519" width="78" height="32" rx="9" fill="#FFFFFF" fill-opacity=".08"/>
+            <text x="949" y="540" font-size="15" font-weight="600" fill="#D8E2EC" text-anchor="middle">23.0°</text>
           </g>
         </svg>
       </div>
@@ -213,39 +260,80 @@
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
         <h3>替换默认 HOME</h3>
-        <p>注册 HOME + LAUNCHER，可设成默认桌面；再叠一层开机自启与 Home 键抢回，不依赖系统「记住上次选择」。</p>
+        <p>注册 HOME + LAUNCHER，可直接设成默认桌面；开机自启与 Home 键抢回恒开，系统栏藏不掉就让位，不依赖系统「记住上次选择」。</p>
       </article>
 
       <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg>
-        <h3>地图铺满，导航照抄原厂</h3>
-        <p>右侧 70% 是原厂高德地图的实时画面，HUD 主卡尺寸与配色取自原厂车机皮肤：转向箭头、车道图、电子眼气泡都是真的。</p>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <h3>3×3 卡片桌面</h3>
+        <p>长按进编辑模式：拖动、增删、逐张换档，卡片库是预览瀑布流、按档位直接加卡。音乐 / 歌词 / 地图 / 空调 / 胎压 / 行程 / 车况 / 驾驶辅助 / 3D 车模都能上桌，支持多页与 5 套强调色。</p>
       </article>
 
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v2.4M12 18.6V21"/></svg>
-        <h3>多媒体一条线</h3>
-        <p>GUX 媒体总线优先、网易云兜底：封面模糊铺底、旋转 CD、歌词、进度与播放控制都在左列一张卡里。</p>
+        <h3>音乐与四条音源</h3>
+        <p>GUX → 框架音源 → 活跃会话 → 媒体通知四条链路兜底，网易云 / 汽水 / 酷我 / 洛雪 / 蓝牙都能上卡；封面模糊铺底、旋转 CD、来源角标与歌词随档位排版。</p>
+      </article>
+
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg>
+        <h3>地图与中控导航</h3>
+        <p>地图交给改包高德浮窗，桌面只算矩形、盖圆角遮罩；中控导航收敛成底部行程摘要条、右侧全览条与巡航灯。旧版左侧导航信息栏和中控导航主卡已移除。</p>
+      </article>
+
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v9a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M7 16h4m2 0h4M8 9h8"/></svg>
+        <h3>挡风玻璃 HUD</h3>
+        <p>导航时接管 Display 3：车道行、转向箭头、红绿灯与读秒、行程行和当前歌词；五块内容可单独拖位置 / 开关，设置页有实时预览。</p>
+      </article>
+
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h10M5 16h7"/><circle cx="18" cy="16" r="2.5"/><path d="M18 16V8"/></svg>
+        <h3>独立歌词卡</h3>
+        <p>单独一张 <code>lyric</code> 卡，接入 Folia 原版 19 种歌词效果（长按切换、按卡片存），不重写渲染器；可与音乐卡并存，也能放多张。</p>
       </article>
 
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5 12 3l7.5 4.5M4.5 16.5 12 21l7.5-4.5M4.5 7.5v9M19.5 7.5v9"/></svg>
         <h3>空调与座椅直控</h3>
-        <p>主副驾温度、风量、座椅加热与通风走原厂 Binder；车机拒绝 <code>setData</code> 时自动降级跳原厂空调页，不假装成功。</p>
+        <p>底栏主副驾温度与座椅加热 / 通风、1×2 空调卡、全字段操作面板，三指转圈调温；车机拒绝 <code>setData</code> 时自动降级跳原厂空调页，不假装成功。</p>
       </article>
 
       <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 12h2m-1-1v2M15.5 11.5h.01M17.8 13.2h.01"/></svg>
-        <h3>方控与倒挡</h3>
-        <p>方控键可以绑到任意目标页；挂 R 挡（去抖 500ms、一次会话只触发一次）自动拉起 360 影像，退出即回桌面。</p>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+        <h3>应用抽屉</h3>
+        <p>全部应用、拼音首字母搜索（<code>wyy</code> 找到网易云音乐）、最近使用、文件夹、置顶与工具行；包广播实时刷新，同名应用自动加后缀。</p>
+      </article>
+
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg>
+        <h3>自动化任务</h3>
+        <p>什么时候（挡位 / 车速 / 车门 / 锁车 / 熄火 / 时间 / 桌面启动）→ 延迟 0–300 秒 → 启动应用 / 直达页面 / 应用命令 / 播放提示音；只在 Duo 进程活着时工作。</p>
+      </article>
+
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.2 16.5 9.3 13.5M19.8 16.5 14.7 13.5"/></svg>
+        <h3>方控、小白点与手势</h3>
+        <p>方控 21 个键位在设置 →「方控」里逐键改绑；小白点三手势可绑动作，两指滑调音量、三指转圈调温，另有分通道音量面板。倒挡只读，360 改为手动进入。</p>
+      </article>
+
+      <article class="card">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+        <h3>语音助手</h3>
+        <p>默认交给车机自带语音引擎；切到 Duo 模式后支持前台唤醒「小多小多」、带模型包的流式离线中文识别与 Edge TTS 回执，能控空调 / 媒体 / 导航 / 音量，也能打字。</p>
       </article>
 
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.2-3 7.4-7.5 9-4.5-1.6-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
         <h3>崩了也能开车</h3>
-        <p>崩溃记录 + 连续崩溃进安全模式：先把 GUX、方控、地图实时渲染这些非核心能力摘掉，必要时回原厂桌面。</p>
+        <p>崩溃记录 + 连续崩溃进安全模式：先把 GUX、方控、地图实时渲染这些非核心能力摘掉，保留车辆轮询与基础卡片，必要时回原厂桌面。</p>
       </article>
     </div>
+
+    <p class="hint" style="margin-top: 18px">
+      旧版页面里的左侧导航信息栏、快搜面板、地图背景与中控导航主卡、倒挡自动拉起 360、开发期的兼容性自检 / 探测工具均已下线；
+      当前界面以 3×3 卡片网格为准。
+    </p>
 
     <figure class="shot-slot" data-shot-slot hidden>
       <img data-shot-img alt="Duo Launch 在车机上的实际界面" loading="lazy" decoding="async">
@@ -260,8 +348,8 @@
     <div class="sec-head sec-head-row">
       <div>
         <h2>配套的悬浮地图</h2>
-        <p>右侧那块实时地图不是投屏，是<b>高德 9.5 车机版改包</b>：把正在渲染的 Surface 挂成系统浮窗。
-          官方功能都在，另外加了一条导航数据桥（转向 / 车道 / 红绿灯读秒）。</p>
+        <p>桌面里的实时地图不是投屏，是<b>高德 9.5 车机版改包</b>：把正在渲染的 Surface 挂成系统浮窗。
+          官方功能都在，另外加了一条导航数据桥（转向 / 车道 / 红绿灯读秒 / 区间测速 / 电子眼）。</p>
       </div>
       <a class="btn btn-primary btn-sm" href="amap.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -273,7 +361,7 @@
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v10"/></svg>
         <h3>同一份 Surface</h3>
-        <p>桌面发一个矩形，高德把正在渲染的 <code>map_surface</code> / <code>ui_surface</code> 摘出来挂成浮窗 —— 和全屏高德是同一块画布。</p>
+        <p>桌面发一个矩形，高德把正在渲染的 <code>map_surface</code> / <code>ui_surface</code> 摘出来挂成浮窗 —— 和全屏高德是同一块画布；桌面只负责矩形、圆角遮罩和 HUD 数据。</p>
       </article>
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.2-3 7.4-7.5 9-4.5-1.6-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
@@ -283,12 +371,12 @@
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>
         <h3>导航数据桥</h3>
-        <p>转向、距离、限速、车速、车道、红绿灯相位与读秒走 <code>com.duo.amap.*</code> 四条广播，HUD 和巡航灯胶囊不再靠猜。</p>
+        <p>转向、距离、限速、车道、红绿灯相位与读秒、电子眼与区间测速走 <code>com.duo.amap.*</code> 广播，HUD 用从 hud-probe 迁入的同一套五块画法。</p>
       </article>
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/></svg>
         <h3>可拖可点</h3>
-        <p>keep-alive 让浮窗里的地图继续出图、继续响应手势；桌面退到后台时主动收起，不一直烧 GPU。</p>
+        <p>keep-alive 让浮窗里的地图继续出图、继续响应手势；桌面退到后台时主动收起，不一直烧 GPU。地图卡的位置 / 尺寸在桌面编辑模式里换。</p>
       </article>
     </div>
 
@@ -304,7 +392,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>装上去，大概三分钟</h2>
-      <p>车机是 <code>user</code> 构建：不能 <code>adb root</code>、没有 <code>su</code>，但能侧载安装。三种方式任选其一。</p>
+      <p>车机是 <code>user</code> 构建：不能 <code>adb root</code>、没有 <code>su</code>，但能侧载安装。两种方式任选其一。</p>
     </div>
 
     <div class="steps">
@@ -347,7 +435,7 @@ adb shell am start -n com.duo.launcher/.MainActivity</code></pre>
         <div class="step-b">
           <h3>设为默认桌面</h3>
           <pre class="code"><code>adb shell cmd package set-home-activity com.duo.launcher/.MainActivity</code></pre>
-          <p class="hint">也可以走车机 UI：<code>设置 → 应用 → 默认应用 → 主屏幕 → Duo 桌面</code>。首次启动会弹一次桌面选择器，选 Duo 并勾「始终」。</p>
+          <p class="hint">也可以走车机 UI：<code>设置 → 应用 → 默认应用 → 主屏幕 → Duo 桌面</code>。首次启动会按本机缺的权限走一遍引导：默认桌面 / 通知使用权 / 悬浮窗权限。</p>
         </div>
       </div>
     </div>
@@ -357,7 +445,7 @@ adb shell am start -n com.duo.launcher/.MainActivity</code></pre>
       <div>
         <h3>想退回原厂桌面</h3>
         <p>Duo 不修改任何系统分区，随时可以退回：</p>
-        <pre class="code"><code>adb shell cmd package set-home-activity com.gwm.app.launcher/.LauncherActivity
+        <pre class="code"><code>adb shell cmd package set-home-activity com.gwm.app.launcher/com.gwm.app.launcher.Launcher
 # 或者直接卸载
 adb uninstall com.duo.launcher</code></pre>
         <p class="hint">原厂 launcher 是 persistent 应用，卸载 Duo 后下次开机自然回到原厂桌面。先拍照记下原厂桌面样子，方便核对。</p>
@@ -396,7 +484,7 @@ adb uninstall com.duo.launcher</code></pre>
     <details class="faq" open>
       <summary>会顶掉原厂桌面吗？会改系统吗？</summary>
       <p>不会改系统分区，也不写入任何系统应用。Duo 只是把自己注册成可选 HOME；你选它为默认桌面之后，按 Home 才会进 Duo。
-        「设为默认」是系统设置，随时可以改回去，卸载 Duo 后自动恢复。</p>
+        「设为默认」是系统设置，随时可以改回去，卸载 Duo 后自动恢复。首次启动会按本机缺的权限走一遍引导（默认桌面 / 通知使用权 / 悬浮窗权限）；开机自启和 Home 键抢回恒开。</p>
     </details>
 
     <details class="faq">
@@ -407,8 +495,9 @@ adb uninstall com.duo.launcher</code></pre>
 
     <details class="faq">
       <summary>需要联网吗？会收集数据吗？</summary>
-      <p>日常使用完全不联网：车辆数据、媒体、地图全部来自车机本地的厂商服务和已装应用。
-        唯一的可选网络请求是「设置 → 关于 → 检查更新」，只 GET 一张版本清单 JSON，不上报安装 ID、不做统计。</p>
+      <p>核心功能不联网：车辆数据、媒体、地图来自车机本地服务与已装应用。会联网的只有几项可选能力 ——
+        歌词补词（网易云 / QQ 双源，只发歌名 / 歌手 / 时长）、「设置 → 关于 → 检查更新」GET 版本清单、
+        「语音播报 · Edge TTS」（默认开启，会把成功动作的回执文字发给微软，可关闭）；唤醒与离线识别不上传录音，不上报安装 ID、不做统计。</p>
     </details>
 
     <details class="faq">
@@ -419,13 +508,20 @@ adb uninstall com.duo.launcher</code></pre>
 
     <details class="faq">
       <summary>支持别的车型吗？</summary>
-      <p>只针对哈弗 B16（GWM / 骁龙 8155 / Android 9 / 1920×1080）调过。其他 GWM 车型理论上能看到界面，但车辆字段、方控键位、厂商组件名都要先用应用内的「兼容性自检」确认，绑不上的能力会降级或隐藏。</p>
+      <p>只针对哈弗 B16（GWM / 骁龙 8155 / Android 9 / 1920×1080）调过。其他 GWM 车型理论上能看到界面，但车辆字段、方控键位、厂商组件名没有适配，绑不上的能力会降级或隐藏；开发期的兼容性自检 / 探测工具已在 v1.4.0 下线。</p>
+    </details>
+
+    <details class="faq">
+      <summary>旧版页面提到的功能现在还在吗？</summary>
+      <p>大部分能力保留但形态变了：左侧导航信息栏、快搜面板、地图背景与中控导航主卡已移除（导航改到挡风玻璃 HUD、底部摘要条与全览条）；
+        固定左右分栏换成 3×3 卡片网格；倒挡只读，不再自动拉起 360；兼容性自检、探测清单、OTA 历史等开发期工具在 v1.4.0 整批下线；
+        播报声音通道、方控总开关等设置项也已删除。</p>
     </details>
 
     <details class="faq">
       <summary>装完黑屏 / 一直闪回怎么办？</summary>
       <p>连续崩溃会触发安全模式并尝试回原厂桌面。如果还卡着，插上 ADB：</p>
-      <pre class="code"><code>adb shell cmd package set-home-activity com.gwm.app.launcher/.LauncherActivity
+      <pre class="code"><code>adb shell cmd package set-home-activity com.gwm.app.launcher/com.gwm.app.launcher.Launcher
 adb uninstall com.duo.launcher</code></pre>
       <p>改完不用刷机，也不会留下残留。</p>
     </details>
@@ -454,7 +550,7 @@ adb uninstall com.duo.launcher</code></pre>
         </p>
 
         <p class="join-hint">如果是兼容性 / 崩溃这类车上才有的问题，顺手把
-          <code>设置 → 关于 → 导出诊断包</code> 带上，比截图好排查。</p>
+          <code>设置 → 系统与诊断 → 日志与诊断 → 导出诊断包</code> 带上，比截图好排查。</p>
       </div>
 
       <figure class="join-card">

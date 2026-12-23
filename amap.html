@@ -52,7 +52,7 @@
       <h1>把高德地图<br>挂成一块浮窗</h1>
 
       <p class="lede">
-        这是 <a href="index.html">Duo Launch</a> 右侧那块实时地图的来源：官方高德 9.5 车机版原包，
+        这是 <a href="index.html">Duo Launch</a> 桌面地图卡的来源：官方高德 9.5 车机版原包，
         只加一条广播通道和一块 <code>TYPE_APPLICATION_OVERLAY</code> 浮窗。桌面发一个矩形，
         高德把<strong>正在渲染的同一份 Surface</strong> 挂出来 —— 不是截图、不是投屏、不是另起一份地图。
       </p>
@@ -110,7 +110,7 @@
       <article class="card">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>
         <h3>NaviBridge 数据桥</h3>
-        <p>转向、到路口距离、剩余时间 / 里程、限速、车速、车道、红绿灯相位与读秒，走 <code>com.duo.amap.*</code> 四条广播交给桌面做 HUD。</p>
+        <p>转向、到路口距离、剩余时间 / 里程、限速、车速、车道、红绿灯相位与读秒，走 <code>com.duo.amap.*</code> 五路业务广播（guide / lane / light / countdown / cruiseEyes），外加 json 协议 80105 的区间测速，交给桌面做挡风玻璃 HUD 与巡航灯。</p>
       </article>
 
       <article class="card">
@@ -162,7 +162,7 @@ adb uninstall com.autonavi.amapauto</code></pre>
           <p>高德需要悬浮窗权限才能把地图挂出来；Duo 桌面还需要一条来画圆角遮罩。</p>
           <pre class="code"><code>adb shell appops set com.autonavi.amapauto SYSTEM_ALERT_WINDOW allow
 adb shell appops set com.duo.launcher SYSTEM_ALERT_WINDOW allow</code></pre>
-          <p class="hint">没有桌面、只想单独用高德时，第二条可以跳过。装完在 Duo 里把地图源切到「悬浮地图」即可。</p>
+          <p class="hint">没有桌面、只想单独用高德时，第二条可以跳过。装完在 Duo 的 <code>设置 → 地图 → 地图来源</code> 里点选高德悬浮版的图标胶囊即可；列表会自动扫描包名含 <code>map</code> 的应用，不用手输包名。</p>
         </div>
       </div>
     </div>
@@ -236,7 +236,7 @@ adb install amap-official.apk</code></pre>
     <details class="faq">
       <summary>和桌面版是什么关系？</summary>
       <p><a href="index.html">Duo Launch</a> 是桌面，负责界面与布局；这个包负责把高德的地图画面交出来。
-        两个包可以分开装、分开升级，桌面里不装它也能用，只是右侧地图会退回原厂页面。</p>
+        两个包可以分开装、分开升级，桌面里不装它也能用；地图卡会停在「不可用 / 未拉起」状态胶囊，不影响其它卡片和设置。</p>
     </details>
 
     <details class="faq">
