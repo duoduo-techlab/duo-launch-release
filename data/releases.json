@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-12-14T06:38:04Z",
-  "latest": "1.3.0",
+  "updatedAt": "2026-12-23T00:42:12Z",
+  "latest": "1.4.0",
   "releases": [
+    {
+      "versionName": "1.4.0",
+      "versionCode": 56,
+      "tag": "v1.4.0",
+      "publishedAt": "2026-12-23T00:42:12Z",
+      "size": 11537635,
+      "sha256": "4e6facb7070269086d15826d37e2316a45a8fb38e8ba995c99d8df600947d26f",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/v1.4.0/duo-launcher.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.4.0",
+      "notes": "**完整变更**：[v1.3.0...v1.4.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.3.0...v1.4.0)\n\n## ✨ 新增\n\n- **lyric**：新增独立歌词卡，接入 Folia 原版 19 种歌词效果（[`b41af79`](https://github.com/duoduo-techlab/duo-launch/commit/b41af79)）\n- **hud**：迁移 hud-probe 并拆分五块，补区间测速与歌词（[`2f5fa5f`](https://github.com/duoduo-techlab/duo-launch/commit/2f5fa5f)）\n\n## 🔧 重构\n\n- **ui**：下线开发阶段的兼容性自检与探测工具（[`0f367cf`](https://github.com/duoduo-techlab/duo-launch/commit/0f367cf)）\n- **ui**：弹窗/下拉/选择器全部换自绘实现（[`798d186`](https://github.com/duoduo-techlab/duo-launch/commit/798d186)）\n\n## 🧹 其他\n\n- **release**：版本号 1.4.0 / versionCode 56（[`a8cedad`](https://github.com/duoduo-techlab/duo-launch/commit/a8cedad)）"
+    },
     {
       "versionName": "1.3.0",
       "versionCode": 55,
