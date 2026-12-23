@@ -80,7 +80,7 @@
     for (var i = 0; i < lines.length; i++) {
       if (!lines[i]) continue;
       if (/^#{1,6}\s/.test(lines[i])) continue;      // 跳过 Markdown 标题
-      return plain(lines[i].replace(/^[-*+]\s*/, ''));
+      return plain(lines[i].replace(/^[-*+]\s+/, ''));
     }
     return '';
   }
@@ -191,7 +191,7 @@
     var cap = $('[data-shot-cap]', fig);
     if (cap) {
       var now = new Date();
-      cap.textContent = '真车界面 · 哈弗 B16 · 1920×1080';
+      cap.textContent = '车机界面 · 1920×1080';
     }
     img.src = CONFIG.shot;
   }

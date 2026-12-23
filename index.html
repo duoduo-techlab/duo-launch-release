@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Duo Launch · 哈弗 B16 车机第三方桌面</title>
-<meta name="description" content="Duo Launch 是长城哈弗 B16 车机（Android 9 / 骁龙 8155）上的第三方桌面：3×3 卡片网格全部自绘，不要 root、不碰平台签名，可替换默认 HOME；带音乐歌词、悬浮地图、挡风玻璃 HUD、空调、自动化与语音助手。这里提供 APK 下载与安装说明。">
+<title>Duo Launch · Android 9+ 车机第三方桌面</title>
+<meta name="description" content="Duo Launch 是面向 Android 9 及以上车机的第三方桌面：3×3 卡片网格全部自绘，不要 root、不碰平台签名，可替换默认 HOME；带音乐歌词、地图导航、挡风玻璃 HUD、空调、自动化与语音助手。这里提供 APK 下载与安装说明。">
 <meta name="theme-color" content="#0B0F14">
 <meta name="color-scheme" content="dark">
 <!-- 相对路径：站点放在 <账号>.github.io/<仓库>/ 或自定义域名根目录都能用，改域名不用改页面。 -->
@@ -21,11 +21,10 @@
     <a class="brand" href="#top" aria-label="Duo Launch 首页">
       <img class="brand-mark" src="assets/icon.svg" alt="" width="28" height="28">
       <span class="brand-name">Duo Launch</span>
-      <span class="brand-tag">B16</span>
+      <span class="brand-tag">9+</span>
     </a>
     <nav class="nav-links" aria-label="页面导航">
       <a href="#features">功能</a>
-      <a href="#amap">地图</a>
       <a href="#install">安装</a>
       <a href="#releases">版本</a>
       <a href="#faq">常见问题</a>
@@ -45,16 +44,15 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">
-        <span class="dot"></span>
-        <span data-field="version">最新版本</span>
+        <span class="eyebrow-badge" data-field="version">最新版本</span>
         <span class="sep">·</span>
-        <span>Android 9 / API 28</span>
+        <span>Android 9+ / API 28+</span>
       </p>
 
       <h1>把车机桌面<br>换成自己画的</h1>
 
       <p class="lede">
-        Duo Launch 是长城哈弗 B16（骁龙 8155 / Android 9）上的第三方桌面。
+        Duo Launch 是面向 Android 9 及以上车机的第三方桌面。
         不刷机、不要 root、不碰平台签名：3×3 卡片网格全部自绘，媒体、地图、HUD、空调、语音这些厂商能力当可降级的依赖 ——
         绑得上就消费，绑不上就退回静态展示或原厂页面，桌面本身始终可用。
       </p>
@@ -83,6 +81,11 @@
     <!-- 界面示意：纯 CSS/SVG 画的比例图，不是截图，但结构 1:1 对齐真机布局 -->
     <div class="hero-visual">
       <div class="device">
+        <div class="device-bar">
+          <span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="device-title">Duo Launch · 1920×1080</span>
+          <span class="device-meta"><i></i>布局示意</span>
+        </div>
         <!-- 布局示意：一条 SVG 画完整块车机屏幕（viewBox 1000×562），
              缩放由 viewBox 决定，不依赖字体/容器查询，任何宽度下比例都一致。 -->
         <svg class="dash" viewBox="0 0 1000 562" role="img"
@@ -251,89 +254,145 @@
 <section class="section" id="features">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">01 · FEATURES</p>
       <h2>不是悬浮窗，也不是投屏</h2>
-      <p>原厂 <code>com.gwm.app.launcher</code> 是系统签名 + persistent 应用，每次进程启动都会把默认 HOME 改回自己；
-        左侧导航栏和顶部状态栏永远属于 SystemUI。平台签名拿不到，所以 Duo 换了一条路。</p>
+      <p>原厂桌面通常是系统签名 + persistent 应用，有些厂商桌面还会在每次启动时把默认 HOME 改回自己；
+        系统导航栏和顶部状态栏也属于 SystemUI。平台签名拿不到，所以 Duo 换了一条路。</p>
     </div>
 
     <div class="cards">
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
-        <h3>替换默认 HOME</h3>
-        <p>注册 HOME + LAUNCHER，可直接设成默认桌面；开机自启与 Home 键抢回恒开，系统栏藏不掉就让位，不依赖系统「记住上次选择」。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">01</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>替换默认 HOME</h3>
+          <p>注册 HOME + LAUNCHER，可直接设成默认桌面；开机自启与 Home 键抢回恒开，系统栏藏不掉就让位，不依赖系统「记住上次选择」。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <h3>3×3 卡片桌面</h3>
-        <p>长按进编辑模式：拖动、增删、逐张换档，卡片库是预览瀑布流、按档位直接加卡。音乐 / 歌词 / 地图 / 空调 / 胎压 / 行程 / 车况 / 驾驶辅助 / 3D 车模都能上桌，支持多页与 5 套强调色。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">02</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>3×3 卡片桌面</h3>
+          <p>长按进编辑模式：拖动、增删、逐张换档，卡片库是预览瀑布流、按档位直接加卡。音乐 / 歌词 / 地图 / 空调 / 胎压 / 行程 / 车况 / 驾驶辅助 / 3D 车模都能上桌，支持多页与 5 套强调色。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v2.4M12 18.6V21"/></svg>
-        <h3>音乐与四条音源</h3>
-        <p>GUX → 框架音源 → 活跃会话 → 媒体通知四条链路兜底，网易云 / 汽水 / 酷我 / 洛雪 / 蓝牙都能上卡；封面模糊铺底、旋转 CD、来源角标与歌词随档位排版。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">03</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v2.4M12 18.6V21"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>音乐与四条音源</h3>
+          <p>原厂媒体总线 → 框架音源 → 活跃会话 → 媒体通知四条链路兜底，网易云 / 汽水 / 酷我 / 洛雪 / 蓝牙都能上卡；封面模糊铺底、旋转 CD、来源角标与歌词随档位排版。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg>
-        <h3>地图与中控导航</h3>
-        <p>地图交给改包高德浮窗，桌面只算矩形、盖圆角遮罩；中控导航收敛成底部行程摘要条、右侧全览条与巡航灯。旧版左侧导航信息栏和中控导航主卡已移除。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">04</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>地图与中控导航</h3>
+          <p>地图交给改包高德浮窗，桌面只算矩形、盖圆角遮罩；中控导航收敛成底部行程摘要条、右侧全览条与巡航灯。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v9a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M7 16h4m2 0h4M8 9h8"/></svg>
-        <h3>挡风玻璃 HUD</h3>
-        <p>导航时接管 Display 3：车道行、转向箭头、红绿灯与读秒、行程行和当前歌词；五块内容可单独拖位置 / 开关，设置页有实时预览。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">05</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v9a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M7 16h4m2 0h4M8 9h8"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>挡风玻璃 HUD</h3>
+          <p>导航时接管 Display 3：车道行、转向箭头、红绿灯与读秒、行程行和当前歌词；五块内容可单独拖位置 / 开关，设置页有实时预览。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h10M5 16h7"/><circle cx="18" cy="16" r="2.5"/><path d="M18 16V8"/></svg>
-        <h3>独立歌词卡</h3>
-        <p>单独一张 <code>lyric</code> 卡，接入 Folia 原版 19 种歌词效果（长按切换、按卡片存），不重写渲染器；可与音乐卡并存，也能放多张。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">06</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h10M5 16h7"/><circle cx="18" cy="16" r="2.5"/><path d="M18 16V8"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>独立歌词卡</h3>
+          <p>单独一张 <code>lyric</code> 卡，接入 Folia 原版 19 种歌词效果（长按切换、按卡片存），不重写渲染器；可与音乐卡并存，也能放多张。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5 12 3l7.5 4.5M4.5 16.5 12 21l7.5-4.5M4.5 7.5v9M19.5 7.5v9"/></svg>
-        <h3>空调与座椅直控</h3>
-        <p>底栏主副驾温度与座椅加热 / 通风、1×2 空调卡、全字段操作面板，三指转圈调温；车机拒绝 <code>setData</code> 时自动降级跳原厂空调页，不假装成功。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">07</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5 12 3l7.5 4.5M4.5 16.5 12 21l7.5-4.5M4.5 7.5v9M19.5 7.5v9"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>空调与座椅直控</h3>
+          <p>底栏主副驾温度与座椅加热 / 通风、1×2 空调卡、全字段操作面板，三指转圈调温；车机拒绝 <code>setData</code> 时自动降级跳原厂空调页，不假装成功。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
-        <h3>应用抽屉</h3>
-        <p>全部应用、拼音首字母搜索（<code>wyy</code> 找到网易云音乐）、最近使用、文件夹、置顶与工具行；包广播实时刷新，同名应用自动加后缀。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">08</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>应用抽屉</h3>
+          <p>全部应用、拼音首字母搜索（<code>wyy</code> 找到网易云音乐）、最近使用、文件夹、置顶与工具行；包广播实时刷新，同名应用自动加后缀。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg>
-        <h3>自动化任务</h3>
-        <p>什么时候（挡位 / 车速 / 车门 / 锁车 / 熄火 / 时间 / 桌面启动）→ 延迟 0–300 秒 → 启动应用 / 直达页面 / 应用命令 / 播放提示音；只在 Duo 进程活着时工作。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">09</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>自动化任务</h3>
+          <p>什么时候（挡位 / 车速 / 车门 / 锁车 / 熄火 / 时间 / 桌面启动）→ 延迟 0–300 秒 → 启动应用 / 直达页面 / 应用命令 / 播放提示音；只在 Duo 进程活着时工作。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.2 16.5 9.3 13.5M19.8 16.5 14.7 13.5"/></svg>
-        <h3>方控、小白点与手势</h3>
-        <p>方控 21 个键位在设置 →「方控」里逐键改绑；小白点三手势可绑动作，两指滑调音量、三指转圈调温，另有分通道音量面板。倒挡只读，360 改为手动进入。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">10</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.2 16.5 9.3 13.5M19.8 16.5 14.7 13.5"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>方控、小白点与手势</h3>
+          <p>方控 21 个键位在设置 →「方控」里逐键改绑；小白点三手势可绑动作，两指滑调音量、三指转圈调温，另有分通道音量面板。倒挡只读，360 改为手动进入。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
-        <h3>语音助手</h3>
-        <p>默认交给车机自带语音引擎；切到 Duo 模式后支持前台唤醒「小多小多」、带模型包的流式离线中文识别与 Edge TTS 回执，能控空调 / 媒体 / 导航 / 音量，也能打字。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">11</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>语音助手</h3>
+          <p>默认交给车机自带语音引擎；切到 Duo 模式后支持前台唤醒「小多小多」、带模型包的流式离线中文识别与 Edge TTS 回执，能控空调 / 媒体 / 导航 / 音量，也能打字。</p>
+        </div>
       </article>
 
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.2-3 7.4-7.5 9-4.5-1.6-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
-        <h3>崩了也能开车</h3>
-        <p>崩溃记录 + 连续崩溃进安全模式：先把 GUX、方控、地图实时渲染这些非核心能力摘掉，保留车辆轮询与基础卡片，必要时回原厂桌面。</p>
+      <article class="card tile">
+        <div class="tile-canvas">
+          <span class="tile-num">12</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.2-3 7.4-7.5 9-4.5-1.6-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+        </div>
+        <div class="tile-body">
+          <h3>崩了也能开车</h3>
+          <p>崩溃记录 + 连续崩溃进安全模式：先把原厂媒体总线、方控、地图实时渲染这些非核心能力摘掉，保留车辆轮询与基础卡片，必要时回原厂桌面。</p>
+        </div>
       </article>
     </div>
-
-    <p class="hint" style="margin-top: 18px">
-      旧版页面里的左侧导航信息栏、快搜面板、地图背景与中控导航主卡、倒挡自动拉起 360、开发期的兼容性自检 / 探测工具均已下线；
-      当前界面以 3×3 卡片网格为准。
-    </p>
 
     <figure class="shot-slot" data-shot-slot hidden>
       <img data-shot-img alt="Duo Launch 在车机上的实际界面" loading="lazy" decoding="async">
@@ -342,57 +401,13 @@
   </div>
 </section>
 
-<!-- ─────────────────────────── amap ─────────────────────────── -->
-<section class="section" id="amap">
-  <div class="wrap">
-    <div class="sec-head sec-head-row">
-      <div>
-        <h2>配套的悬浮地图</h2>
-        <p>桌面里的实时地图不是投屏，是<b>高德 9.5 车机版改包</b>：把正在渲染的 Surface 挂成系统浮窗。
-          官方功能都在，另外加了一条导航数据桥（转向 / 车道 / 红绿灯读秒 / 区间测速 / 电子眼）。</p>
-      </div>
-      <a class="btn btn-primary btn-sm" href="amap.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        下载悬浮地图
-      </a>
-    </div>
-
-    <div class="cards">
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v10"/></svg>
-        <h3>同一份 Surface</h3>
-        <p>桌面发一个矩形，高德把正在渲染的 <code>map_surface</code> / <code>ui_surface</code> 摘出来挂成浮窗 —— 和全屏高德是同一块画布；桌面只负责矩形、圆角遮罩和 HUD 数据。</p>
-      </article>
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.2-3 7.4-7.5 9-4.5-1.6-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
-        <h3>官方功能保留</h3>
-        <p>导航、巡航、语音、电子眼、区间测速都在；默认只关掉天气 / 反馈 / 检查更新三个入口，构造参数可恢复。</p>
-      </article>
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg>
-        <h3>导航数据桥</h3>
-        <p>转向、距离、限速、车道、红绿灯相位与读秒、电子眼与区间测速走 <code>com.duo.amap.*</code> 广播，HUD 用从 hud-probe 迁入的同一套五块画法。</p>
-      </article>
-      <article class="card">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/></svg>
-        <h3>可拖可点</h3>
-        <p>keep-alive 让浮窗里的地图继续出图、继续响应手势；桌面退到后台时主动收起，不一直烧 GPU。地图卡的位置 / 尺寸在桌面编辑模式里换。</p>
-      </article>
-    </div>
-
-    <p class="hint" style="margin-top: 18px">
-      改签名包，和车机自带高德不能覆盖共存。装之前先看 <a href="amap.html#install">安装说明</a>，
-      下载与 SHA256 在 <a href="amap.html">悬浮地图页</a>。
-    </p>
-  </div>
-</section>
-
 <!-- ─────────────────────────── install ─────────────────────────── -->
 <section class="section section-alt" id="install">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">02 · INSTALL</p>
       <h2>装上去，大概三分钟</h2>
-      <p>车机是 <code>user</code> 构建：不能 <code>adb root</code>、没有 <code>su</code>，但能侧载安装。两种方式任选其一。</p>
+      <p>车机是 <code>user</code> 构建：不能 <code>adb root</code>、没有 <code>su</code>，但能通过 ADB 侧载安装。</p>
     </div>
 
     <div class="steps">
@@ -408,25 +423,10 @@
         <span class="step-n">2</span>
         <div class="step-b">
           <h3>装进车机</h3>
-          <div class="tabs" data-tabs>
-            <div class="tab-bar" role="tablist" aria-label="安装方式">
-              <button role="tab" aria-selected="true" data-tab="adb">ADB</button>
-              <button role="tab" aria-selected="false" data-tab="usb">U 盘</button>
-            </div>
-            <div class="tab-panel" data-panel="adb" role="tabpanel">
-              <pre class="code"><code>adb devices
+          <pre class="code"><code>adb devices
 adb install -r duo-launcher.apk
 adb shell am start -n com.duo.launcher/.MainActivity</code></pre>
-              <p class="hint">提示 <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code> = 之前装过别的签名：先 <code>adb uninstall com.duo.launcher</code> 再装（会清掉主题与崩溃记录）。</p>
-            </div>
-            <div class="tab-panel" data-panel="usb" role="tabpanel" hidden>
-              <ol class="oled">
-                <li>把 <code>duo-launcher.apk</code> 拷到 FAT32/exFAT U 盘根目录或 <code>Download/</code>。</li>
-                <li>U 盘插车机 → 用车机自带的文件管理器打开 APK → 允许「未知来源应用」。</li>
-                <li>部分固件会拦第三方安装，需要在「设置 → 应用 → 特殊权限 → 安装未知应用」里给文件管理器授权。</li>
-              </ol>
-            </div>
-          </div>
+          <p class="hint">提示 <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code> = 之前装过别的签名：先 <code>adb uninstall com.duo.launcher</code> 再装（会清掉主题与崩溃记录）。</p>
         </div>
       </div>
 
@@ -445,10 +445,10 @@ adb shell am start -n com.duo.launcher/.MainActivity</code></pre>
       <div>
         <h3>想退回原厂桌面</h3>
         <p>Duo 不修改任何系统分区，随时可以退回：</p>
-        <pre class="code"><code>adb shell cmd package set-home-activity com.gwm.app.launcher/com.gwm.app.launcher.Launcher
+        <pre class="code"><code>adb shell am start -a android.settings.HOME_SETTINGS
 # 或者直接卸载
 adb uninstall com.duo.launcher</code></pre>
-        <p class="hint">原厂 launcher 是 persistent 应用，卸载 Duo 后下次开机自然回到原厂桌面。先拍照记下原厂桌面样子，方便核对。</p>
+        <p class="hint">也可以在「设置 → 应用 → 默认应用 → 主屏幕」里切回原厂桌面；原厂 launcher 是 persistent 应用时，卸载 Duo 后下次开机自然回到原厂桌面。</p>
       </div>
     </div>
   </div>
@@ -459,6 +459,7 @@ adb uninstall com.duo.launcher</code></pre>
   <div class="wrap">
     <div class="sec-head sec-head-row">
       <div>
+        <p class="kicker">03 · RELEASES</p>
         <h2>版本记录</h2>
         <p>每个版本都是同一个固定签名，可以直接覆盖安装。发版由私有仓库的 CI 在打 tag 时自动完成。</p>
       </div>
@@ -478,6 +479,7 @@ adb uninstall com.duo.launcher</code></pre>
 <section class="section section-alt" id="faq">
   <div class="wrap wrap-narrow">
     <div class="sec-head">
+      <p class="kicker">04 · FAQ</p>
       <h2>常见问题</h2>
     </div>
 
@@ -507,21 +509,15 @@ adb uninstall com.duo.launcher</code></pre>
     </details>
 
     <details class="faq">
-      <summary>支持别的车型吗？</summary>
-      <p>只针对哈弗 B16（GWM / 骁龙 8155 / Android 9 / 1920×1080）调过。其他 GWM 车型理论上能看到界面，但车辆字段、方控键位、厂商组件名没有适配，绑不上的能力会降级或隐藏；开发期的兼容性自检 / 探测工具已在 v1.4.0 下线。</p>
-    </details>
-
-    <details class="faq">
-      <summary>旧版页面提到的功能现在还在吗？</summary>
-      <p>大部分能力保留但形态变了：左侧导航信息栏、快搜面板、地图背景与中控导航主卡已移除（导航改到挡风玻璃 HUD、底部摘要条与全览条）；
-        固定左右分栏换成 3×3 卡片网格；倒挡只读，不再自动拉起 360；兼容性自检、探测清单、OTA 历史等开发期工具在 v1.4.0 整批下线；
-        播报声音通道、方控总开关等设置项也已删除。</p>
+      <summary>支持哪些车机？</summary>
+      <p>Android 9（API 28）及以上车机都可以安装使用。不同厂商的车辆数据、空调、方控、地图等厂商能力按是否接得上自动降级：
+        绑得上就消费，绑不上退回静态展示或原厂页面，桌面本身始终可用。</p>
     </details>
 
     <details class="faq">
       <summary>装完黑屏 / 一直闪回怎么办？</summary>
       <p>连续崩溃会触发安全模式并尝试回原厂桌面。如果还卡着，插上 ADB：</p>
-      <pre class="code"><code>adb shell cmd package set-home-activity com.gwm.app.launcher/com.gwm.app.launcher.Launcher
+      <pre class="code"><code>adb shell am start -a android.settings.HOME_SETTINGS
 adb uninstall com.duo.launcher</code></pre>
       <p>改完不用刷机，也不会留下残留。</p>
     </details>
@@ -538,9 +534,9 @@ adb uninstall com.duo.launcher</code></pre>
   <div class="wrap">
     <div class="join">
       <div class="join-copy">
-        <p class="eyebrow"><span class="dot"></span>用户群 · QQ</p>
+        <p class="eyebrow"><span class="eyebrow-badge">QQ</span><span>用户交流群</span></p>
         <h2>装完有问题，来群里问</h2>
-        <p class="join-lede">「哈弗二代大狗」是 B16 车主的交流群。群里有人已经把自己的车装过好几轮，
+        <p class="join-lede">这是 Duo Launch 的用户交流群。群里有人已经把自己的车装过好几轮，
           常见问题基本都有现成答案，新版本也会第一时间发在群里。</p>
 
         <p class="join-num">
@@ -555,7 +551,7 @@ adb uninstall com.duo.launcher</code></pre>
 
       <figure class="join-card">
         <img src="assets/qq-group.png" width="248" height="229" loading="lazy" decoding="async"
-             alt="「哈弗二代大狗」QQ 群二维码，群号 1062571544">
+             alt="Duo Launch 用户 QQ 群二维码，群号 1062571544">
         <figcaption>扫一扫，加入群聊</figcaption>
       </figure>
     </div>
@@ -570,11 +566,11 @@ adb uninstall com.duo.launcher</code></pre>
       <img src="assets/icon.svg" alt="" width="32" height="32">
       <div>
         <p class="foot-name">Duo Launch</p>
-        <p class="foot-sub">哈弗 B16 车机第三方桌面 · <span data-field="version-short">—</span></p>
+        <p class="foot-sub">Android 9+ 车机第三方桌面 · <span data-field="version-short">—</span></p>
       </div>
     </div>
     <p class="foot-disc">
-      本项目是第三方个人作品，与长城汽车 / 哈弗无关，未获官方授权或背书。<br>
+      本项目是第三方个人作品，与任何汽车厂商无关，未获官方授权或背书。<br>
       侧载安装与替换桌面均属自行改动，风险自负；请在停车状态下操作。
     </p>
     <p class="foot-meta">

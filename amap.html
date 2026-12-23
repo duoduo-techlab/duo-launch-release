@@ -46,7 +46,7 @@
         <span class="dot"></span>
         <span data-field="amap-version">最新版本</span>
         <span class="sep">·</span>
-        <span>高德车机版 9.5 / Android 9</span>
+        <span>高德车机版 9.5 / Android 9+</span>
       </p>
 
       <h1>把高德地图<br>挂成一块浮窗</h1>
@@ -89,6 +89,7 @@
 <section class="section section-alt" id="what">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">01 · OVERVIEW</p>
       <h2>改的是「怎么把画面交出去」</h2>
       <p>不改导航、不改地图渲染，也不删官方页面。四处改动都围绕浮窗：去签壳、Application 父类、
         阿里聚安全 native 摘要、<code>floatapp</code> 浮窗类；keep-alive 再让浮窗里的地图继续出图。</p>
@@ -126,6 +127,7 @@
 <section class="section" id="install">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">02 · INSTALL</p>
       <h2>装之前先看清三件事</h2>
       <p>这是<strong>改签名</strong>的高德包，和车机自带的高德不是同一个签名。装它会顶掉官方高德的数据，
         卸载后才能装回官方包 —— 先想清楚要不要留原厂版本。</p>
@@ -184,6 +186,7 @@ adb install amap-official.apk</code></pre>
   <div class="wrap">
     <div class="sec-head sec-head-row">
       <div>
+        <p class="kicker">03 · RELEASES</p>
         <h2>版本记录</h2>
         <p>版本号跟随高德官方底包（<code>9.5.0.600013</code>）。同一个版本重打补丁会覆盖同一份 Release 资源，
           页面上的 SHA256 永远指向当前这一份。</p>
@@ -204,6 +207,7 @@ adb install amap-official.apk</code></pre>
 <section class="section" id="faq">
   <div class="wrap wrap-narrow">
     <div class="sec-head">
+      <p class="kicker">04 · FAQ</p>
       <h2>常见问题</h2>
     </div>
 
@@ -241,7 +245,7 @@ adb install amap-official.apk</code></pre>
 
     <details class="faq">
       <summary>支持别的车机 / 高德版本吗？</summary>
-      <p>当前只按高德车机版 <code>9.5.0.600013</code> 调过，目标设备是哈弗 B16（Android 9 / 骁龙 8155 / 1920×1080）。
+      <p>当前按高德车机版 <code>9.5.0.600013</code> 调过，适用于 Android 9 及以上车机。
         换底包需要重新对一遍补丁插入点，不能直接套用。</p>
     </details>
   </div>
@@ -259,7 +263,7 @@ adb install amap-official.apk</code></pre>
       </div>
     </div>
     <p class="foot-disc">
-      第三方个人改包，与高德 / 长城汽车 / 哈弗均无关，未获官方授权或背书。<br>
+      第三方个人改包，与高德及任何汽车厂商均无关，未获官方授权或背书。<br>
       改签名会使官方高德无法覆盖安装；侧载与卸载均属自行改动，风险自负，请在停车状态下操作。<br>
       地图数据与导航服务版权归高德所有，请支持官方版本。
     </p>
