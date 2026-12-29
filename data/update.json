@@ -1,10 +1,10 @@
 {
-  "versionName": "1.5.0",
-  "versionCode": 57,
+  "versionName": "1.5.1",
+  "versionCode": 58,
   "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/latest/download/duo-launcher.apk",
-  "sha256": "0058e5f3bc27871292688014d9eea37c07e57ab2877e07c1d2d7e157557ad83f",
+  "sha256": "100fc1d9db89a8c5717f7d81d31f00230a797ee2a8c40df97a432a7b801896df",
   "size": 63050748,
-  "publishedAt": "2026-12-29T13:19:58Z",
-  "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.5.0",
-  "notes": "**完整变更**：[v1.4.0...v1.5.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.4.0...v1.5.0)\n\n## ✨ 新增\n\n- **settings**：已登录时隐藏登录入口，并把「我的」提到左栏最顶（[`17fb9de`](https://github.com/duoduo-techlab/duo-launch/commit/17fb9de)）\n- **auth**：账号登录与「我的」面板，硬编码后端并接权益（[`6b613f0`](https://github.com/duoduo-techlab/duo-launch/commit/6b613f0)）\n- **auth**：车机绑定账号改用短码+网页，去掉小程序扫码依赖（[`a53ac1f`](https://github.com/duoduo-techlab/duo-launch/commit/a53ac1f)）\n- **car3d**：支持按卡片预览和保存车身颜色、漆面与贴纸（[`7ee363d`](https://github.com/duoduo-techlab/duo-launch/commit/7ee363d)）\n- **dashboard**：为卡片库添加分类并加宽、降低弹框（[`d3d2e5f`](https://github.com/duoduo-techlab/duo-launch/commit/d3d2e5f)）\n- **voice**：实现车端离线语音助手并修复音量指令识别与执行（[`4a4b9bb`](https://github.com/duoduo-techlab/duo-launch/commit/4a4b9bb)）\n- **car3d**：支持在系统设置中自定义车模前后立体车牌（[`bf247c6"
+  "publishedAt": "2026-12-29T13:38:50Z",
+  "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.5.1",
+  "notes": "**完整变更**：[v1.5.0...v1.5.1](https://github.com/duoduo-techlab/duo-launch/compare/v1.5.0...v1.5.1)\n\n## ✨ 新增\n\n- **settings**：隐藏「我的」入口，左栏恢复 10 个分类（[`856ddba`](https://github.com/duoduo-techlab/duo-launch/commit/856ddba)）\n\n## 🧹 其他\n\n- **release**：版本号 1.5.1 / versionCode 58（[`c6e9daf`](https://github.com/duoduo-techlab/duo-launch/commit/c6e9daf)）"
 }

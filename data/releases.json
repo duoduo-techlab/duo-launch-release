@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-12-29T13:19:58Z",
-  "latest": "1.5.0",
+  "updatedAt": "2026-12-29T13:38:50Z",
+  "latest": "1.5.1",
   "releases": [
+    {
+      "versionName": "1.5.1",
+      "versionCode": 58,
+      "tag": "v1.5.1",
+      "publishedAt": "2026-12-29T13:38:50Z",
+      "size": 63050748,
+      "sha256": "100fc1d9db89a8c5717f7d81d31f00230a797ee2a8c40df97a432a7b801896df",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/v1.5.1/duo-launcher.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.5.1",
+      "notes": "**完整变更**：[v1.5.0...v1.5.1](https://github.com/duoduo-techlab/duo-launch/compare/v1.5.0...v1.5.1)\n\n## ✨ 新增\n\n- **settings**：隐藏「我的」入口，左栏恢复 10 个分类（[`856ddba`](https://github.com/duoduo-techlab/duo-launch/commit/856ddba)）\n\n## 🧹 其他\n\n- **release**：版本号 1.5.1 / versionCode 58（[`c6e9daf`](https://github.com/duoduo-techlab/duo-launch/commit/c6e9daf)）"
+    },
     {
       "versionName": "1.5.0",
       "versionCode": 57,
