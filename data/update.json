@@ -1,10 +1,10 @@
 {
-  "versionName": "1.4.0",
-  "versionCode": 56,
+  "versionName": "1.5.0",
+  "versionCode": 57,
   "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/latest/download/duo-launcher.apk",
-  "sha256": "4e6facb7070269086d15826d37e2316a45a8fb38e8ba995c99d8df600947d26f",
-  "size": 11537635,
-  "publishedAt": "2026-12-23T00:42:12Z",
-  "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.4.0",
-  "notes": "**完整变更**：[v1.3.0...v1.4.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.3.0...v1.4.0)\n\n## ✨ 新增\n\n- **lyric**：新增独立歌词卡，接入 Folia 原版 19 种歌词效果（[`b41af79`](https://github.com/duoduo-techlab/duo-launch/commit/b41af79)）\n- **hud**：迁移 hud-probe 并拆分五块，补区间测速与歌词（[`2f5fa5f`](https://github.com/duoduo-techlab/duo-launch/commit/2f5fa5f)）\n\n## 🔧 重构\n\n- **ui**：下线开发阶段的兼容性自检与探测工具（[`0f367cf`](https://github.com/duoduo-techlab/duo-launch/commit/0f367cf)）\n- **ui**：弹窗/下拉/选择器全部换自绘实现（[`798d186`](https://github.com/duoduo-techlab/duo-launch/commit/798d186)）\n\n## 🧹 其他\n\n- **release**：版本号 1.4.0 / versionCode 56（[`a8cedad`](https://github.com/duoduo-techlab/duo-launch/commit/a8cedad)）"
+  "sha256": "0058e5f3bc27871292688014d9eea37c07e57ab2877e07c1d2d7e157557ad83f",
+  "size": 63050748,
+  "publishedAt": "2026-12-29T13:19:58Z",
+  "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.5.0",
+  "notes": "**完整变更**：[v1.4.0...v1.5.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.4.0...v1.5.0)\n\n## ✨ 新增\n\n- **settings**：已登录时隐藏登录入口，并把「我的」提到左栏最顶（[`17fb9de`](https://github.com/duoduo-techlab/duo-launch/commit/17fb9de)）\n- **auth**：账号登录与「我的」面板，硬编码后端并接权益（[`6b613f0`](https://github.com/duoduo-techlab/duo-launch/commit/6b613f0)）\n- **auth**：车机绑定账号改用短码+网页，去掉小程序扫码依赖（[`a53ac1f`](https://github.com/duoduo-techlab/duo-launch/commit/a53ac1f)）\n- **car3d**：支持按卡片预览和保存车身颜色、漆面与贴纸（[`7ee363d`](https://github.com/duoduo-techlab/duo-launch/commit/7ee363d)）\n- **dashboard**：为卡片库添加分类并加宽、降低弹框（[`d3d2e5f`](https://github.com/duoduo-techlab/duo-launch/commit/d3d2e5f)）\n- **voice**：实现车端离线语音助手并修复音量指令识别与执行（[`4a4b9bb`](https://github.com/duoduo-techlab/duo-launch/commit/4a4b9bb)）\n- **car3d**：支持在系统设置中自定义车模前后立体车牌（[`bf247c6"
 }

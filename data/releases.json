@@ -1,9 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "duoduo-techlab/duo-launch-release",
-  "updatedAt": "2026-12-23T00:42:12Z",
-  "latest": "1.4.0",
+  "updatedAt": "2026-12-29T13:19:58Z",
+  "latest": "1.5.0",
   "releases": [
+    {
+      "versionName": "1.5.0",
+      "versionCode": 57,
+      "tag": "v1.5.0",
+      "publishedAt": "2026-12-29T13:19:58Z",
+      "size": 63050748,
+      "sha256": "0058e5f3bc27871292688014d9eea37c07e57ab2877e07c1d2d7e157557ad83f",
+      "url": "https://github.com/duoduo-techlab/duo-launch-release/releases/download/v1.5.0/duo-launcher.apk",
+      "page": "https://github.com/duoduo-techlab/duo-launch-release/releases/tag/v1.5.0",
+      "notes": "**完整变更**：[v1.4.0...v1.5.0](https://github.com/duoduo-techlab/duo-launch/compare/v1.4.0...v1.5.0)\n\n## ✨ 新增\n\n- **settings**：已登录时隐藏登录入口，并把「我的」提到左栏最顶（[`17fb9de`](https://github.com/duoduo-techlab/duo-launch/commit/17fb9de)）\n- **auth**：账号登录与「我的」面板，硬编码后端并接权益（[`6b613f0`](https://github.com/duoduo-techlab/duo-launch/commit/6b613f0)）\n- **auth**：车机绑定账号改用短码+网页，去掉小程序扫码依赖（[`a53ac1f`](https://github.com/duoduo-techlab/duo-launch/commit/a53ac1f)）\n- **car3d**：支持按卡片预览和保存车身颜色、漆面与贴纸（[`7ee363d`](https://github.com/duoduo-techlab/duo-launch/commit/7ee363d)）\n- **dashboard**：为卡片库添加分类并加宽、降低弹框（[`d3d2e5f`](https://github.com/duoduo-techlab/duo-launch/commit/d3d2e5f)）\n- **voice**：实现车端离线语音助手并修复音量指令识别与执行（[`4a4b9bb`](https://github.com/duoduo-techlab/duo-launch/commit/4a4b9bb)）\n- **car3d**：支持在系统设置中自定义车模前后立体车牌（[`bf247c6`](https://github.com/duoduo-techlab/duo-launch/commit/bf247c6)）\n- **dashboard**：支持卡片布局预览、撤销和手动添加空页（[`3481e63`](https://github.com/duoduo-techlab/duo-launch/commit/3481e63)）\n- **car3d**：联动车况与高德导航并优化天气和路面渲染（[`1983c60`](https://github.com/duoduo-techlab/duo-launch/commit/1983c60)）\n- **lyric**：新增歌词效果预览网格并修复舞台留边（[`2854a35`](https://github.com/duoduo-techlab/duo-launch/commit/2854a35)）\n- **travel**：记录车辆自身驾驶与仪表数据（[`ac74c78`](https://github.com/duoduo-techlab/duo-launch/commit/ac74c78)）\n- **travel**：接入高德 guide 行程广播（[`bfe6a3d`](https://github.com/duoduo-techlab/duo-launch/commit/bfe6a3d)）\n- _（另有 1 条，完整列表见上方链接）_\n\n## 🐞 修复\n\n- **hud**：AmapTripSource 注册广播复用 HudFeed.RECEIVER_EXPORTED（[`4763647`](https://github.com/duoduo-techlab/duo-launch/commit/4763647)）\n- **home**：等待用户存储就绪后再加载桌面，避免 MuMu 启动时反复重启（[`b254de4`](https://github.com/duoduo-techlab/duo-launch/commit/b254de4)）\n- **automation**：避免启动去重跳过开机后首次桌面信号（[`7c5037c`](https://github.com/duoduo-techlab/duo-launch/commit/7c5037c)）\n- **ui**：避免设置页开关拦截整行点击（[`34fe5af`](https://github.com/duoduo-techlab/duo-launch/commit/34fe5af)）\n- **hud**：统一高德广播注册并兼容 API 28 编译环境（[`b67a657`](https://github.com/duoduo-techlab/duo-launch/commit/b67a657)）\n- **build**：优先使用已"
+    },
     {
       "versionName": "1.4.0",
       "versionCode": 56,
